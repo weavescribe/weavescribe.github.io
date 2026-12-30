@@ -29,13 +29,12 @@
 
   /* 左の縦メニュー：作業の順 */
   .rail{background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:10px 0 14px}
-  .tabs{display:flex;flex-direction:column;gap:2px;width:100%}
-  .tab{background:none;border:0;border-radius:0;color:var(--sub);padding:12px 2px 10px;cursor:pointer;position:relative;
+  .tabs{display:flex;flex-direction:column;gap:6px;width:100%;padding:2px 8px 0}
+  .tab{background:none;border:0;border-radius:10px;color:var(--sub);padding:10px 2px 9px;cursor:pointer;position:relative;
     display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;line-height:1.2}
   .tab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-  .tab:hover{color:var(--ink)}
-  .tab.on{color:var(--ink);font-weight:600}
-  .tab.on::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 2px 2px 0;background:var(--accent)}
+  .tab:hover{color:var(--ink);background:var(--tint)}
+  .tab.on{color:#fff;background:var(--accent);font-weight:600}.tab.on svg{stroke-width:1.7}
   .rail .ver{margin-top:auto;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
 
   /* 記入する面 */
@@ -204,11 +203,10 @@
     .bar{gap:8px 7px;padding:12px}.bar .pick{padding-left:8px;padding-right:9px;gap:5px}.bar button{padding-left:9px;padding-right:9px}.bar .zlabel{min-width:44px}}
   @media (max-width:940px){
     html,body{height:auto}.app{display:block}
-    .rail{flex-direction:row;padding:6px 10px 0;gap:8px;position:sticky;top:0;z-index:30;border-right:0;border-bottom:1px solid var(--line)}
-    .tab.on::before{left:12px;right:12px;top:auto;bottom:0;width:auto;height:3px;border-radius:2px 2px 0 0}
+    .rail{flex-direction:row;padding:6px 10px;gap:8px;position:sticky;top:0;z-index:30;border-right:0;border-bottom:1px solid var(--line)}
     .brand{min-height:0;padding:12px 16px 6px;border:0}.brand{--h:34px}
     .rail .ver{display:none}
-    .tabs{flex-direction:row;overflow-x:auto;padding:0;gap:2px}.tab{flex:1 0 auto;padding:6px 9px;min-width:50px}.tab svg{width:20px;height:20px}
+    .tabs{flex-direction:row;overflow-x:auto;padding:0;gap:2px}.tab{flex:1 0 auto;padding:7px 9px 6px;min-width:50px}.tab svg{width:20px;height:20px}
     .app{display:flex;flex-direction:column}.stage{order:1}.panel{order:2;border:0;overflow:visible;padding:18px 16px 70px}.rail{order:0}
     .figwrap{height:48vh;padding:16px;flex:none}.bar{padding:10px 14px}.foot{padding:10px 14px}
     .menu{position:fixed;left:14px;right:14px;top:auto;bottom:14px;width:auto;max-width:420px;margin:0 auto}.panel{scroll-margin-top:62px}

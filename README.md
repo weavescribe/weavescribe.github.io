@@ -114,7 +114,7 @@ https://weavescribe.github.io/ を開く。インストールは要らない。�
 
 ## 引用
 
-> 佐藤力矢 2026『WeaveScribe』v0.91 beta、https://weavescribe.github.io/
+> Sato, R. 2026. *WeaveScribe*, v0.91 beta. https://weavescribe.github.io/
 
 版の番号を添えること。
 

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WeaveScribe</title>
+<meta name="description" content="Record archaeological textiles and draw weave diagrams for publication. 考古学の布を記録し、論文用の模式図を描くアプリ。">
+<link rel="canonical" href="https://weavescribe.github.io/">
+<meta property="og:title" content="WeaveScribe">
+<meta property="og:description" content="Record archaeological textiles and draw weave diagrams for publication. 考古学の布を記録し、論文用の模式図を描くアプリ。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://weavescribe.github.io/">
+<meta property="og:image" content="https://weavescribe.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iLjUiIHk9Ii41IiB3aWR0aD0iNjMiIGhlaWdodD0iNjMiIHJ4PSIxMy41IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiNEMkQyQ0UiLz48cGF0aCBkPSJNMzIgMTFWMjAuNzVNMTcgMTFWNDFhNy41IDcuNSAwIDAgMCAxNSAwVjMzLjI1TTMyIDQxYTcuNSA3LjUgMCAwIDAgMTUgMFYxMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUU2QjQ3IiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIxNyIgY3k9IjExIiByPSI0IiBmaWxsPSIjMUU2QjQ3Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIxMSIgcj0iNCIgZmlsbD0iIzFFNkI0NyIvPjxjaXJjbGUgY3g9IjQ3IiBjeT0iMTEiIHI9IjQiIGZpbGw9IiMxRTZCNDciLz48cGF0aCBkPSJNNTcgMjdINTMuMjVNNDAuNzUgMjdIMjMuMjVNMTAuNzUgMjdINyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRTZBOTAwIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSI1NyIgY3k9IjI3IiByPSI0IiBmaWxsPSIjRTZBOTAwIi8+PGNpcmNsZSBjeD0iNyIgY3k9IjI3IiByPSI0IiBmaWxsPSIjRTZBOTAwIi8+PC9zdmc+">
+<script>(r=>{let l;try{l=localStorage.getItem('textileWeaveMaker.lang')}catch(e){}r.lang=l==='ja'||l==='en'?l:/^ja/i.test(navigator.language)?'ja':'en';
+if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&(performance.getEntriesByType('navigation')[0]||{}).type!=='back_forward')r.classList.add('op')})(document.documentElement)</script>
+<style>
+:root{--green:#1E6B47;--green-2:#17553A;--yellow:#E6A900;--ink:#1C1C1B;--sub:#5F625F;--line:#E4E7E4;--edge:clamp(18px,2.4vw,40px);color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}html,body{margin:0}
+body{background:#fff;color:var(--ink);font:15px/1.7 "Hiragino Sans","Helvetica Neue","Yu Gothic UI","Yu Gothic","Noto Sans JP",Meiryo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html[lang=ja] [data-l=en],html[lang=en] [data-l=ja]{display:none}
+a{color:var(--green);text-underline-offset:3px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.hero{min-height:100vh;min-height:100svh;display:grid;grid-template:auto minmax(min-content,1fr)/100%}
+.mid{align-self:center;padding:12px 0 clamp(20px,5vh,56px)}
+.site{display:flex;align-items:stretch;gap:0 28px;min-height:44px;padding:0 var(--edge);border-bottom:1px solid var(--line);font-size:13px;line-height:1.3}
+.site a,.site button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;white-space:nowrap;color:var(--sub)}
+.site :is(a,button):hover,.site [aria-pressed=true]{color:var(--ink)}.site :is(a,button):focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+.site nav{display:flex;gap:0 26px;margin-inline-end:auto}.site nav a{border-block:2px solid transparent}.site nav a:hover{border-bottom-color:var(--green)}
+.lang{display:flex;align-items:center}.lang button{padding:2px 12px}.lang button+button{border-left:1px solid var(--line)}.lang [aria-pressed=true]{font-weight:600}
+.ver{margin:0;padding:11px var(--edge) 0;color:var(--sub);font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums}
+.brand{text-align:center;padding:0 var(--edge)}
+.mark{display:block;width:clamp(120px,min(17vw,27vh),272px);height:auto;margin:0 auto}
+h1{margin:clamp(18px,3.4vh,34px) 0 0;line-height:0}h1 svg{width:min(100%,clamp(270px,50vw,660px));height:auto}
+.lead{display:flex;flex-direction:column;align-items:center;gap:clamp(18px,3.4vh,32px);padding:clamp(18px,3.2vh,32px) var(--edge) 0;text-align:center}
+.lead p{margin:0;font-size:clamp(14px,1.2vw,17px);color:var(--ink);text-wrap:balance}
+.lead [lang=ja]{word-break:auto-phrase}
+.go{display:flex;height:58px;color:#fff;text-decoration:none;font-weight:600;font-size:17px;border-radius:6px;overflow:hidden}
+.go b{display:flex;align-items:center;padding:0 40px;font-weight:inherit;background:var(--green);transition:background .15s}
+.go i{display:flex;align-items:center;justify-content:center;width:58px;background:var(--yellow);color:#12261C}.go svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}
+.go:hover b{background:var(--green-2)}.go:hover svg{transform:translateX(4px)}
+.sec{max-width:1240px;margin:0 auto;padding:clamp(40px,5vw,72px) var(--edge) 0}
+h2{margin:0;padding-bottom:12px;border-bottom:2px solid var(--green);font-size:clamp(22px,2vw,28px);line-height:1.35;font-weight:600}
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:0 clamp(28px,4vw,56px);align-items:start}
+.how ul{list-style:none;margin:0;padding:0}.how li{display:flex;gap:16px;padding:15px 0;border-bottom:1px solid var(--line)}
+.how li svg{flex:none;width:26px;height:26px;margin-top:2px;fill:none;stroke:var(--green);color:var(--green);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.how li b{display:block;font-weight:600;line-height:1.5}.how li p{margin:1px 0 0;font-size:13.5px;line-height:1.6;color:var(--sub)}.how [lang=ja]{word-break:auto-phrase}
+.how figure{margin:26px 0 0}.how img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}html[lang=ja] img[data-l=en],html[lang=en] img[data-l=ja]{display:none}
+.how .safe{margin:14px 0 0;font-size:13.5px;color:var(--sub)}
+#cite{padding-bottom:72px}dl{margin:0}dl>div{display:grid;grid-template-columns:minmax(9em,12em) minmax(0,1fr);gap:0 18px;padding:12px 0;border-bottom:1px solid var(--line)}
+dt{font-weight:600}dd{margin:0;overflow-wrap:anywhere}
+#copy{margin-left:12px;font:inherit;font-size:12.5px;line-height:1.5;padding:2px 12px;background:#fff;color:var(--green);border:1px solid var(--green);border-radius:4px;cursor:pointer}#copy:hover{background:var(--green);color:#fff}
+@media (max-width:860px){.how{grid-template-columns:1fr}.how figure{order:-1}}
+@media (max-width:560px){dl>div{grid-template-columns:1fr}.site{flex-wrap:wrap;gap:0}.lang{flex:1 0 100%;justify-content:flex-end;order:-1;padding-top:8px}.lang button:last-child{padding-right:0}.site nav{gap:0 24px;min-height:40px}}
+@keyframes thread{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes rise{from{opacity:0}to{opacity:1}}
+.op .w{mask:url(#mw)}.op .s{mask:url(#ms)}.op mask path{stroke-dasharray:1 2;stroke-dashoffset:1}
+.op #mw path{animation:thread .75s cubic-bezier(.4,0,.3,1) .1s forwards}.op #ms path{animation:thread 1.25s cubic-bezier(.45,0,.3,1) .7s forwards}
+.op h1{opacity:0;animation:rise .6s ease-out 1.25s forwards}
+</style>
+</head>
+<body>
+<header class="hero">
+<div><div class="site"><nav><a id="navapp" href="app.html"><span data-l="ja" lang="ja">アプリ</span><span data-l="en" lang="en">App</span></a><a href="#how"><span data-l="ja" lang="ja">使い方</span><span data-l="en" lang="en">How to use</span></a><a href="#cite"><span data-l="ja" lang="ja">引用とライセンス</span><span data-l="en" lang="en">Citation and licence</span></a></nav>
+<div class="lang"><button type="button" value="ja">日本語</button><button type="button" value="en">English</button></div></div>
+<p class="ver"><span data-l="ja" lang="ja">ベータ版</span><span data-l="en" lang="en">Beta</span> 0.91 (2026-12-30)</p></div>
+<div class="mid"><div class="brand"><svg class="mark" viewBox="4 2 56 56" aria-hidden="true"><defs><mask id="mw" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><g fill="none" stroke="#fff" stroke-width="8"><path pathLength="1" d="M19 3V48a6.5 6.5 0 0 0 13 0V3"/><path pathLength="1" d="M45 3V48a6.5 6.5 0 0 1 -13 0V40"/></g></mask><mask id="ms" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><path pathLength="1" fill="none" stroke="#fff" stroke-width="8" d="M61 17H12.5a5.5 5.5 0 0 0 0 11H51.5a5.5 5.5 0 0 1 0 11H3"/></mask></defs><g class="w"><path d="M19 8V23.4M32 8V12.4M32 21.6V34.4M45 8V23.4M19 32.6V48a6.5 6.5 0 0 0 13 0V43.6M32 48a6.5 6.5 0 0 0 13 0V32.6" fill="none" stroke="#1E6B47" stroke-width="5.6" stroke-linejoin="round"/><circle cx="19" cy="8" r="2.8" fill="#1E6B47"/><circle cx="32" cy="8" r="2.8" fill="#1E6B47"/><circle cx="45" cy="8" r="2.8" fill="#1E6B47"/></g><g class="s"><path d="M56 17H49.6M40.4 17H23.6M14.4 17H12.5a5.5 5.5 0 0 0 0 11H27.4M36.6 28H51.5a5.5 5.5 0 0 1 0 11H49.6M40.4 39H23.6M14.4 39H8" fill="none" stroke="#E6A900" stroke-width="5.6" stroke-linejoin="round"/><circle cx="56" cy="17" r="2.8" fill="#E6A900"/><circle cx="8" cy="39" r="2.8" fill="#E6A900"/></g></svg><h1 aria-label="WeaveScribe"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-2.5 -32.5 251.2 35"><g fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(0 0)" d="M0 -30V-6a6 6 0 0 0 12 0V-30M12 -6a6 6 0 0 0 12 0V-30" stroke="#1E6B47"/><path transform="translate(33 0)" d="M0 -9.5H16V-11a8 8 0 0 0 -16 0V-8a8 8 0 0 0 8 8H13.5" stroke="#1E6B47"/><path transform="translate(57.6 0)" d="M16 -19V0M16 -11a8 8 0 0 0 -16 0V-8a8 8 0 0 0 16 0" stroke="#1E6B47"/><path transform="translate(81.2 0)" d="M0 -19L6.1 -1.6a1.5 1.5 0 0 0 2.8 0L15 -19" stroke="#1E6B47"/><path transform="translate(103.6 0)" d="M0 -9.5H16V-11a8 8 0 0 0 -16 0V-8a8 8 0 0 0 8 8H13.5" stroke="#1E6B47"/><path transform="translate(129 0)" d="M18.5 -30H7.5a7.5 7.5 0 0 0 0 15H11.5a7.5 7.5 0 0 1 0 15H.5" stroke="#E6A900"/><path transform="translate(157 0)" d="M13 -19H8a8 8 0 0 0 -8 8V-8a8 8 0 0 0 8 8H13" stroke="#1E6B47"/><path transform="translate(178.6 0)" d="M0 -19V0M0 -11a8 8 0 0 1 8 -8H9" stroke="#1E6B47"/><path transform="translate(195.6 0)" d="M0 -19V0" stroke="#1E6B47"/><circle cx="195.6" cy="-28" r="2.604" fill="#1E6B47"/><path transform="translate(205.6 0)" d="M0 -30V0M0 -11a8 8 0 0 1 16 0V-8a8 8 0 0 1 -16 0" stroke="#1E6B47"/><path transform="translate(230.2 0)" d="M0 -9.5H16V-11a8 8 0 0 0 -16 0V-8a8 8 0 0 0 8 8H13.5" stroke="#1E6B47"/></g></svg></h1></div>
+<div class="lead"><p><span data-l="ja" lang="ja">模式図、組織図、断面図を、論文に載せられる形で書き出せます</span><span data-l="en" lang="en">Weave diagrams, drafts and cross-sections, ready for publication</span></p>
+<a class="go" id="go" href="app.html"><b><span data-l="ja" lang="ja">アプリを開く</span><span data-l="en" lang="en">Open the app</span></b><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></i></a></div></div>
+</header>
+<main>
+<section class="sec" id="how"><h2><span data-l="ja" lang="ja">使い方</span><span data-l="en" lang="en">How to use</span></h2>
+<div class="how"><ul><li><svg viewBox="0 0 24 24"><path d="M5 3v18M10 3v18M15 3v18M20 3v18"/></svg><div><b><span data-l="ja" lang="ja">糸</span><span data-l="en" lang="en">Yarns</span></b><p><span data-l="ja" lang="ja">経糸と緯糸の並びを、色の帯で組み立てる</span><span data-l="en" lang="en">Arrange warp and weft as strips of colour</span></p></div></li><li><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/><path d="M3 3h6v6H3zM9 9h6v6H9zM15 15h6v6h-6z" fill="currentColor"/></svg><div><b><span data-l="ja" lang="ja">組織</span><span data-l="en" lang="en">Weave</span></b><p><span data-l="ja" lang="ja">平織・綾・朱子などを見本から選ぶ。布の端と網代も</span><span data-l="en" lang="en">Choose tabby, twill, satin and others; edges and plaiting</span></p></div></li><li><svg viewBox="0 0 24 24"><path d="M3 15 15 3l6 6L9 21zM7 11l2 2M10 8l3 3M13 5l2 2"/></svg><div><b><span data-l="ja" lang="ja">記録</span><span data-l="en" lang="en">Record</span></b><p><span data-l="ja" lang="ja">密度、素材、撚り、糸径。写真の上で測れる</span><span data-l="en" lang="en">Thread count, fibre, twist, diameter; measure on a photograph</span></p></div></li><li><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="6"/><circle cx="15" cy="15" r="6"/></svg><div><b><span data-l="ja" lang="ja">見た目</span><span data-l="en" lang="en">Style</span></b><p><span data-l="ja" lang="ja">糸の太さ、白黒の模様、撚りの線、凡例</span><span data-l="en" lang="en">Yarn thickness, black-and-white patterns, twist lines, legend</span></p></div></li><li><svg viewBox="0 0 24 24"><path d="M5 2h10l4 4v16H5zM8 9h8v6H8zM8 18.5h8"/></svg><div><b><span data-l="ja" lang="ja">論文</span><span data-l="en" lang="en">Paper</span></b><p><span data-l="ja" lang="ja">仕上がり寸法、スケールバー、図の説明文、図版</span><span data-l="en" lang="en">Size in mm, scale bar, captions, plates</span></p></div></li><li><svg viewBox="0 0 24 24"><path d="M3 6h7l2 3h9v11H3z"/></svg><div><b><span data-l="ja" lang="ja">保存</span><span data-l="en" lang="en">Library</span></b><p><span data-l="ja" lang="ja">図の保存、CSV、WIF、書き出した図の再編集</span><span data-l="en" lang="en">Saved figures, CSV, WIF, reopening an exported figure</span></p></div></li></ul>
+<figure><img data-l="ja" src="screenshot_ja.png" width="2560" height="1600" loading="lazy" alt="WeaveScribe の画面。左に組織の見本、右に杉綾の模式図、組織図、断面図"><img data-l="en" src="screenshot.png" width="2560" height="1600" loading="lazy" alt="The WeaveScribe window: weave samples on the left, a herringbone twill with its draft and cross-section on the right">
+<p class="safe"><span data-l="ja" lang="ja">写真や記録が外部に送られることはありません。保存した図は、お使いのブラウザの中に残ります。</span><span data-l="en" lang="en">Photographs and records are not sent anywhere. Saved figures stay in your browser.</span></p></figure></div></section>
+<section class="sec" id="cite"><h2><span data-l="ja" lang="ja">引用とライセンス</span><span data-l="en" lang="en">Citation and licence</span></h2><dl><div><dt><span data-l="ja" lang="ja">引用のしかた</span><span data-l="en" lang="en">How to cite</span></dt><dd><span data-l="ja" lang="ja">佐藤力矢 2026『WeaveScribe』ベータ版 0.91、https://weavescribe.github.io/</span><span data-l="en" lang="en">Sato, R. 2026. WeaveScribe, v0.91 beta. https://weavescribe.github.io/</span><button type="button" id="copy"><span data-l="ja" lang="ja">コピー</span><span data-l="en" lang="en">Copy</span></button></dd></div><div><dt><span data-l="ja" lang="ja">作成</span><span data-l="en" lang="en">Author</span></dt><dd><span data-l="ja" lang="ja"><a href="https://researchmap.jp/dbsmtkc">佐藤力矢</a>（名古屋大学）</span><span data-l="en" lang="en"><a href="https://researchmap.jp/dbsmtkc">Rikiya Sato</a>, Nagoya University</span></dd></div><div><dt><span data-l="ja" lang="ja">ライセンス</span><span data-l="en" lang="en">Licence</span></dt><dd><span data-l="ja" lang="ja"><a href="https://github.com/weavescribe/weavescribe.github.io/blob/main/LICENSE">MIT</a>。作った図は自由に使える</span><span data-l="en" lang="en"><a href="https://github.com/weavescribe/weavescribe.github.io/blob/main/LICENSE">MIT</a>. The figures you make are yours</span></dd></div><div><dt><span data-l="ja" lang="ja">AI の利用</span><span data-l="en" lang="en">Use of AI</span></dt><dd><span data-l="ja" lang="ja">プログラムは、作成者の指示のもとで Claude（Anthropic）が書いた</span><span data-l="en" lang="en">The code was written by Claude (Anthropic) under the author’s direction</span></dd></div><div><dt><span data-l="ja" lang="ja">更新の記録</span><span data-l="en" lang="en">Changes</span></dt><dd><a href="https://github.com/weavescribe/weavescribe.github.io">GitHub</a></dd></div><div><dt><span data-l="ja" lang="ja">誤りの連絡</span><span data-l="en" lang="en">Reporting errors</span></dt><dd><a href="https://github.com/weavescribe/weavescribe.github.io/issues">GitHub Issues</a></dd></div></dl></section>
+</main>
+<script>
+const root=document.documentElement,KEY='textileWeaveMaker.lang';
+function setLang(l,keep){root.lang=l;document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.value===l));if(keep)try{localStorage.setItem(KEY,l)}catch(e){}}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.value,true));setLang(root.lang);
+document.getElementById('go').addEventListener('click',()=>setLang(root.lang,true));document.getElementById('navapp').addEventListener('click',()=>setLang(root.lang,true));
+const CITE={"ja": "佐藤力矢 2026『WeaveScribe』ベータ版 0.91、https://weavescribe.github.io/", "en": "Sato, R. 2026. WeaveScribe, v0.91 beta. https://weavescribe.github.io/"},DONE={ja:'コピーした',en:'Copied'},copy=document.getElementById('copy');
+copy.onclick=async()=>{const s=copy.querySelector('[data-l='+root.lang+']'),old=s.textContent;try{await navigator.clipboard.writeText(CITE[root.lang])}catch(e){const t=document.createElement('textarea');t.value=CITE[root.lang];document.body.append(t);t.select();document.execCommand('copy');t.remove()}
+if(s.textContent!==DONE[root.lang]){s.textContent=DONE[root.lang];setTimeout(()=>s.textContent=old,1600)}};
+setTimeout(()=>root.classList.remove('op'),2300);
+</script>
+</body>
+</html>

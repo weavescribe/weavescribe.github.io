@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use WeaveScribe, please cite it with the version number."
+type: software
+title: WeaveScribe
+abstract: "A browser application for recording archaeological textiles and drawing weave diagrams for publication."
+authors:
+  - family-names: Sato
+    given-names: Rikiya
+    affiliation: Nagoya University
+version: 0.91-beta
+date-released: 2026-12-30
+license: MIT
+url: "https://weavescribe.github.io/"
+repository-code: "https://github.com/weavescribe/weavescribe.github.io"
+keywords:
+  - archaeology
+  - textiles
+  - weave diagram
+  - scientific illustration

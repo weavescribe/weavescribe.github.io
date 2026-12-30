@@ -13,6 +13,7 @@
 <link rel="canonical" href="https://weavescribe.github.io/app.html">
 <meta name="claude:search" content="A tool for recording and drawing archaeological textiles. The user arranges warp and weft as strips of colour, picks a weave, measures threads on a photo, and exports publication figures with weave draft, cross-section and scale bar, plus catalogue text and tables. Japanese and English. Formerly called Weave Diagram Maker.">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iLjUiIHk9Ii41IiB3aWR0aD0iNjMiIGhlaWdodD0iNjMiIHJ4PSIxMy41IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiNEMkQyQ0UiLz48cGF0aCBkPSJNMzIgMTFWMjAuNzVNMTcgMTFWNDFhNy41IDcuNSAwIDAgMCAxNSAwVjMzLjI1TTMyIDQxYTcuNSA3LjUgMCAwIDAgMTUgMFYxMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUU2QjQ3IiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIxNyIgY3k9IjExIiByPSI0IiBmaWxsPSIjMUU2QjQ3Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIxMSIgcj0iNCIgZmlsbD0iIzFFNkI0NyIvPjxjaXJjbGUgY3g9IjQ3IiBjeT0iMTEiIHI9IjQiIGZpbGw9IiMxRTZCNDciLz48cGF0aCBkPSJNNTcgMjdINTMuMjVNNDAuNzUgMjdIMjMuMjVNMTAuNzUgMjdINyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRTZBOTAwIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSI1NyIgY3k9IjI3IiByPSI0IiBmaWxsPSIjRTZBOTAwIi8+PGNpcmNsZSBjeD0iNyIgY3k9IjI3IiByPSI0IiBmaWxsPSIjRTZBOTAwIi8+PC9zdmc+">
+<link rel="expect" href="#ready" blocking="render">
 <style>
   /* 白い紙・墨の文字・細い線。緑は「いま選んでいる所」、茜は注意だけに使う */
   :root{--ink:#1C1C1B;--ink-2:#4A4A48;--sub:#696966;--tint:#F5F5F3;
@@ -39,7 +40,12 @@
 
   /* 記入する面 */
   .panel{background:var(--card);border-right:1px solid var(--line);overflow-y:auto;padding:22px 24px 60px}
-  .brand{grid-column:1/3;display:flex;align-items:center;min-height:61px;margin:0;padding:0 20px;background:#fff;border-right:1px solid var(--line);border-bottom:1px solid var(--line);line-height:0}.brand a{display:block}.brand svg{height:42px;width:auto;display:block}
+  .brand{grid-column:1/3;display:flex;align-items:center;min-height:61px;margin:0;padding:0 20px;background:#fff;border-right:1px solid var(--line);border-bottom:1px solid var(--line);line-height:0}.brand{--h:42px}.brand a{display:flex;align-items:flex-start}.brand svg{display:block;flex:none;width:calc(var(--h)*5.503);height:calc(var(--h)*.7667);margin:calc(var(--h)*.1523) 0 0 calc(var(--h)*.231);view-transition-name:ws-word}.brand .mk{width:var(--h);height:var(--h);margin:0;view-transition-name:ws-mark}
+  @view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+  ::view-transition{background:#fff}::view-transition-group(ws-mark),::view-transition-group(ws-word){animation-timing-function:cubic-bezier(.5,0,.15,1);z-index:2}
+  ::view-transition-group(ws-mark){animation-duration:.7s;animation-delay:0s}::view-transition-group(ws-word){animation-duration:.75s;animation-delay:.1s}
+  ::view-transition-old(root){animation-duration:.22s}::view-transition-new(root){animation-duration:.35s;animation-delay:.5s}
+  ::view-transition-old(ws-mark),::view-transition-old(ws-word){animation:none;opacity:1}::view-transition-new(ws-mark),::view-transition-new(ws-word){animation:none;opacity:0}
   .pane{display:none}.pane.on{display:block}
   .pane>h2{font-size:24px;line-height:1.25;margin:4px 0 20px;font-weight:600}
   #yUsed{display:flex;flex-direction:column}
@@ -200,7 +206,7 @@
     html,body{height:auto}.app{display:block}
     .rail{flex-direction:row;padding:6px 10px 0;gap:8px;position:sticky;top:0;z-index:30;border-right:0;border-bottom:1px solid var(--line)}
     .tab.on::before{left:12px;right:12px;top:auto;bottom:0;width:auto;height:3px;border-radius:2px 2px 0 0}
-    .brand{min-height:0;padding:12px 16px 6px;border:0}.brand svg{height:34px}
+    .brand{min-height:0;padding:12px 16px 6px;border:0}.brand{--h:34px}
     .rail .ver{display:none}
     .tabs{flex-direction:row;overflow-x:auto;padding:0;gap:2px}.tab{flex:1 0 auto;padding:6px 9px;min-width:50px}.tab svg{width:20px;height:20px}
     .app{display:flex;flex-direction:column}.stage{order:1}.panel{order:2;border:0;overflow:visible;padding:18px 16px 70px}.rail{order:0}
@@ -212,7 +218,7 @@
 </head>
 <body>
 <div class="app">
-  <h1 class="brand" id="wmMain"><a href="https://weavescribe.github.io/" target="_blank" rel="noopener" aria-label="WeaveScribe"><svg xmlns="http://www.w3.org/2000/svg" viewBox="4 2 380.005 56"><path d="M19 8V23.4M32 8V12.4M32 21.6V34.4M45 8V23.4M19 32.6V48a6.5 6.5 0 0 0 13 0V43.6M32 48a6.5 6.5 0 0 0 13 0V32.6" fill="none" stroke="#1E6B47" stroke-width="5.6" stroke-linejoin="round"/><circle cx="19" cy="8" r="2.8" fill="#1E6B47"/><circle cx="32" cy="8" r="2.8" fill="#1E6B47"/><circle cx="45" cy="8" r="2.8" fill="#1E6B47"/><path d="M56 17H49.6M40.4 17H23.6M14.4 17H12.5a5.5 5.5 0 0 0 0 11H27.4M36.6 28H51.5a5.5 5.5 0 0 1 0 11H49.6M40.4 39H23.6M14.4 39H8" fill="none" stroke="#E6A900" stroke-width="5.6" stroke-linejoin="round"/><circle cx="56" cy="17" r="2.8" fill="#E6A900"/><circle cx="8" cy="39" r="2.8" fill="#E6A900"/><g transform="translate(76 50.4) scale(1.227)" fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(0 0)" d="M0 -30V-6a6 6 0 0 0 12 0V-30M12 -6a6 6 0 0 0 12 0V-30" stroke="#1E6B47"/><path transform="translate(33 0)" d="M0 -9.5H16V-11a8 8 0 0 0 -16 0V-8a8 8 0 0 0 8 8H13.5" stroke="#1E6B47"/><path transform="translate(57.6 0)" d="M16 -19V0M16 -11a8 8 0 0 0 -16 0V-8a8 8 0 0 0 16 0" stroke="#1E6B47"/><path transform="translate(81.2 0)" d="M0 -19L6.1 -1.6a1.5 1.5 0 0 0 2.8 0L15 -19" stroke="#1E6B47"/><path transform="translate(103.6 0)" d="M0 -9.5H16V-11a8 8 0 0 0 -16 0V-8a8 8 0 0 0 8 8H13.5" stroke="#1E6B47"/><path transform="translate(129 0)" d="M18.5 -30H7.5a7.5 7.5 0 0 0 0 15H11.5a7.5 7.5 0 0 1 0 15H.5" stroke="#E6A900"/><path transform="translate(157 0)" d="M13 -19H8a8 8 0 0 0 -8 8V-8a8 8 0 0 0 8 8H13" stroke="#1E6B47"/><path transform="translate(178.6 0)" d="M0 -19V0M0 -11a8 8 0 0 1 8 -8H9" stroke="#1E6B47"/><path transform="translate(195.6 0)" d="M0 -19V0" stroke="#1E6B47"/><circle cx="195.6" cy="-28" r="2.604" fill="#1E6B47"/><path transform="translate(205.6 0)" d="M0 -30V0M0 -11a8 8 0 0 1 16 0V-8a8 8 0 0 1 -16 0" stroke="#1E6B47"/><path transform="translate(230.2 0)" d="M0 -9.5H16V-11a8 8 0 0 0 -16 0V-8a8 8 0 0 0 8 8H13.5" stroke="#1E6B47"/></g></svg></a></h1>
+  <h1 class="brand" id="wmMain"><a href="https://weavescribe.github.io/" target="_blank" rel="noopener" aria-label="WeaveScribe"><svg class="mk" xmlns="http://www.w3.org/2000/svg" viewBox="4 2 56 56"><path d="M19 8V23.4M32 8V12.4M32 21.6V34.4M45 8V23.4M19 32.6V48a6.5 6.5 0 0 0 13 0V43.6M32 48a6.5 6.5 0 0 0 13 0V32.6" fill="none" stroke="#1E6B47" stroke-width="5.6" stroke-linejoin="round"/><circle cx="19" cy="8" r="2.8" fill="#1E6B47"/><circle cx="32" cy="8" r="2.8" fill="#1E6B47"/><circle cx="45" cy="8" r="2.8" fill="#1E6B47"/><path d="M56 17H49.6M40.4 17H23.6M14.4 17H12.5a5.5 5.5 0 0 0 0 11H27.4M36.6 28H51.5a5.5 5.5 0 0 1 0 11H49.6M40.4 39H23.6M14.4 39H8" fill="none" stroke="#E6A900" stroke-width="5.6" stroke-linejoin="round"/><circle cx="56" cy="17" r="2.8" fill="#E6A900"/><circle cx="8" cy="39" r="2.8" fill="#E6A900"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="-2.5 -32.5 251.2 35"><g fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(0 0)" d="M0 -30V-6a6 6 0 0 0 12 0V-30M12 -6a6 6 0 0 0 12 0V-30" stroke="#1E6B47"/><path transform="translate(33 0)" d="M0 -9.5H16V-11a8 8 0 0 0 -16 0V-8a8 8 0 0 0 8 8H13.5" stroke="#1E6B47"/><path transform="translate(57.6 0)" d="M16 -19V0M16 -11a8 8 0 0 0 -16 0V-8a8 8 0 0 0 16 0" stroke="#1E6B47"/><path transform="translate(81.2 0)" d="M0 -19L6.1 -1.6a1.5 1.5 0 0 0 2.8 0L15 -19" stroke="#1E6B47"/><path transform="translate(103.6 0)" d="M0 -9.5H16V-11a8 8 0 0 0 -16 0V-8a8 8 0 0 0 8 8H13.5" stroke="#1E6B47"/><path transform="translate(129 0)" d="M18.5 -30H7.5a7.5 7.5 0 0 0 0 15H11.5a7.5 7.5 0 0 1 0 15H.5" stroke="#E6A900"/><path transform="translate(157 0)" d="M13 -19H8a8 8 0 0 0 -8 8V-8a8 8 0 0 0 8 8H13" stroke="#1E6B47"/><path transform="translate(178.6 0)" d="M0 -19V0M0 -11a8 8 0 0 1 8 -8H9" stroke="#1E6B47"/><path transform="translate(195.6 0)" d="M0 -19V0" stroke="#1E6B47"/><circle cx="195.6" cy="-28" r="2.604" fill="#1E6B47"/><path transform="translate(205.6 0)" d="M0 -30V0M0 -11a8 8 0 0 1 16 0V-8a8 8 0 0 1 -16 0" stroke="#1E6B47"/><path transform="translate(230.2 0)" d="M0 -9.5H16V-11a8 8 0 0 0 -16 0V-8a8 8 0 0 0 8 8H13.5" stroke="#1E6B47"/></g></svg></a></h1>
   <nav class="rail">
     <div class="tabs" role="tablist">
       <button class="tab on" data-pane="yarn"><svg viewBox="0 0 24 24"><path d="M5 3v18M10 3v18M15 3v18M20 3v18"/></svg><span data-t="tabYarn"></span></button>
@@ -3652,5 +3658,6 @@ function boot(){
 }
 boot();
 </script>
+<i id="ready" hidden></i>
 </body>
 </html>

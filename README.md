@@ -66,7 +66,7 @@ Claude (Anthropic), a generative AI, was used to write the code. The author plan
 
 ## Licence
 
-[MIT](LICENSE). Figures you make with WeaveScribe are yours.
+[MIT License](LICENSE) © 2026 Rikiya Sato. Figures made with WeaveScribe may be used freely.
 
 ---
 
@@ -132,4 +132,4 @@ https://weavescribe.github.io/ を開く。インストールは要らない。�
 
 ## ライセンス
 
-[MIT](LICENSE)。WeaveScribe で作った図は、作った人のもの。
+[MIT License](LICENSE) © 2026 Rikiya Sato. Figures made with WeaveScribe may be used freely.

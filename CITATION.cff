@@ -7,8 +7,8 @@ authors:
   - family-names: Sato
     given-names: Rikiya
     affiliation: Nagoya University
-version: 0.91-beta
-date-released: 2026-12-30
+version: 0.92-beta
+date-released: 2026-12-31
 license: MIT
 url: "https://weavescribe.github.io/"
 repository-code: "https://github.com/weavescribe/weavescribe.github.io"

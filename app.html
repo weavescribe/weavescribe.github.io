@@ -17,7 +17,7 @@
 <style>
   /* 白い紙・墨の文字・細い線。緑は「いま選んでいる所」、茜は注意だけに使う */
   :root{--ink:#1C1C1B;--ink-2:#4A4A48;--sub:#696966;--tint:#F5F5F3;
-    --line:#EAEAE7;--line-2:#D2D2CE;--card:#FFFFFF;--bench:#F7F7F5;--accent:#1E6B47;--accent-t:#EFF6F2;--madder:#C8402E;--madder-t:#FCF3F1}
+    --line:#EAEAE7;--line-2:#D2D2CE;--card:#FFFFFF;--bench:#F7F7F5;--accent:#1E6B47;--accent-t:#EFF6F2;--madder:#C8402E;--madder-t:#FCF3F1;--side:488px}
   *{box-sizing:border-box;min-width:0}
   html,body{height:100%}
   body{margin:0;color-scheme:light;background:var(--bench);color:var(--ink);
@@ -39,7 +39,7 @@
 
   /* 記入する面 */
   .panel{background:var(--card);border-right:1px solid var(--line);overflow-y:auto;padding:22px 24px 60px}
-  .brand{grid-column:1/3;display:flex;align-items:center;min-height:61px;margin:0;padding:0 20px;background:#fff;border-right:1px solid var(--line);border-bottom:1px solid var(--line);line-height:0}.brand{--h:42px}.brand a{display:flex;align-items:flex-start}.brand svg{display:block;flex:none;width:calc(var(--h)*5.503);height:calc(var(--h)*.7667);margin:calc(var(--h)*.1523) 0 0 calc(var(--h)*.231);view-transition-name:ws-word}.brand .mk{width:var(--h);height:var(--h);margin:0;view-transition-name:ws-mark}
+  .brand{grid-column:1/3;display:flex;align-items:center;min-height:61px;margin:0;padding:0 20px;background:#fff;border-right:1px solid var(--line);border-bottom:1px solid var(--line);line-height:0}.brand{--h:42px}.brand h1{margin:0;line-height:0}.brand .home{display:flex;align-items:flex-start}.brand .howto{margin-left:auto;padding:9px 4px 9px 12px;line-height:1.4;font-size:14px;color:var(--ink-2);text-decoration:none;white-space:nowrap}.brand .howto:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}.brand svg{display:block;flex:none;width:calc(var(--h)*5.503);height:calc(var(--h)*.7667);margin:calc(var(--h)*.1523) 0 0 calc(var(--h)*.231);view-transition-name:ws-word}.brand .mk{width:var(--h);height:var(--h);margin:0;view-transition-name:ws-mark}
   @view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
   ::view-transition{background:#fff}::view-transition-group(ws-mark),::view-transition-group(ws-word){animation-timing-function:cubic-bezier(.5,0,.15,1);z-index:2}
   ::view-transition-group(ws-mark){animation-duration:.7s;animation-delay:0s}::view-transition-group(ws-word){animation-duration:.75s;animation-delay:.1s}
@@ -161,12 +161,19 @@
   .pick:has(input:checked){border-color:var(--ink);font-weight:600}
   .grp{display:flex;border:1px solid var(--line-2);border-radius:6px;overflow:hidden}
   .grp button{border:0;border-radius:0;border-right:1px solid var(--line);padding:5px 11px;font-size:13px;min-height:32px}
-  .grp button:last-child{border-right:0}
+  .grp button:last-child{border-right:0}.grp svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .grp button.on{background:var(--tint);font-weight:600}
+  #hist button{padding:5px 8px}
   .zlabel{min-width:62px}
+  .figbox{flex:1;min-height:0;display:flex;position:relative}
   .figwrap{flex:1;min-height:0;overflow:auto;display:grid;place-items:center;padding:28px}
   .figwrap svg{background:#fff;box-shadow:0 0 0 1px var(--line),0 18px 40px -30px rgba(28,28,27,.35);flex:none;max-width:none}
-  .figwrap.zoomed{place-items:start}
+  .figwrap.zoomed{place-items:start}.figwrap.pick svg{cursor:pointer}
+  .pickm{pointer-events:none}.pickm rect{fill:none;vector-effect:non-scaling-stroke}.pickm rect:first-child{stroke:#fff;stroke-width:6}.pickm rect:last-child{stroke:var(--accent);stroke-width:3;fill:rgba(30,107,71,.12)}
+  .pickm.hov rect:first-child{stroke-width:4;stroke-opacity:.8}.pickm.hov rect:last-child{stroke-width:1.6;fill:none}
+  .field.off,.check.off{opacity:.42}.off select:disabled,.off input:disabled{opacity:1;cursor:default}
+  .toast{position:fixed;left:calc(50% + var(--side)/2);bottom:20px;transform:translateX(-50%);z-index:150;display:flex;align-items:center;gap:16px;max-width:calc(100vw - 32px);padding:10px 12px 10px 20px;min-height:48px;border-radius:8px;background:var(--ink);color:#fff;box-shadow:0 14px 34px -14px rgba(28,28,27,.55);overflow-wrap:anywhere}
+  .toast:not(:has(button)){padding-right:20px}.toast button{flex:none;background:none;border-color:rgba(255,255,255,.55);color:#fff;font-weight:600}.toast button:hover{background:#fff;color:var(--ink)}
   .foot{background:#fff;border-top:1px solid var(--line);padding:11px 18px 13px}
   .fx{display:flex;align-items:center;gap:8px}
   .fx label{font-weight:600;font-size:13px;white-space:nowrap}
@@ -202,24 +209,31 @@
   @keyframes rowFlash{0%{background:var(--accent-t)}100%{background:transparent}}
   .flash{animation:rowFlash 1s ease-out}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
-  @media (max-width:1180px){.app{grid-template-columns:72px 350px minmax(0,1fr)}.binds{grid-template-columns:repeat(3,1fr)}
+  @media (max-width:1240px){:root{--side:422px}.app{grid-template-columns:72px 350px minmax(0,1fr)}.binds{grid-template-columns:repeat(3,1fr)}
     .bar{gap:8px 7px;padding:12px}.bar .pick{padding-left:8px;padding-right:9px;gap:5px}.bar button{padding-left:9px;padding-right:9px}.bar .zlabel{min-width:44px}}
   @media (max-width:940px){
-    html,body{height:auto}.app{display:block}
+    :root{--side:0px;--fh:max(190px,34vh);--fh:max(190px,34svh)}html,body{height:auto}.toast{bottom:16px;width:max-content}
     .rail{flex-direction:row;padding:6px 10px;gap:8px;position:sticky;top:0;z-index:30;border-right:0;border-bottom:1px solid var(--line)}
     .brand{min-height:0;padding:12px 16px 6px;border:0}.brand{--h:34px}
     .rail .ver{display:none}
     .tabs{flex-direction:row;overflow-x:auto;padding:0;gap:2px}.tab{flex:1 0 auto;padding:7px 9px 6px;min-width:50px}.tab svg{width:20px;height:20px}
-    .app{display:flex;flex-direction:column}.stage{order:1}.panel{order:2;border:0;overflow:visible;padding:18px 16px 70px}.rail{order:0}
-    .figwrap{height:48vh;padding:16px;flex:none}.bar{padding:10px 14px}.foot{padding:10px 14px}
-    .menu{position:fixed;left:14px;right:14px;top:auto;bottom:14px;width:auto;max-width:420px;margin:0 auto}.panel{scroll-margin-top:62px}
+    .app{display:flex;flex-direction:column}.stage{display:contents}.bar,.figbox,.foot{order:1}.panel{order:2;border:0;overflow:visible;padding:18px 16px 70px}.rail{order:0}
+    .figbox{height:48vh;flex:none;background:var(--bench)}.figwrap{padding:16px}.figbox .grp{position:absolute;right:10px;bottom:10px;background:#fff}.bar{padding:10px 14px}.foot{padding:10px 14px}
+    .menu{position:fixed;left:14px;right:14px;top:auto;bottom:14px;width:auto;max-width:420px;margin:0 auto}.panel{scroll-margin-top:62px}.panel .card{scroll-margin-top:62px}
   }
+  /* 縦積みの画面では、直しながら図が見えるように、図を上に留めておく */
+  @media (max-width:940px) and (min-height:560px){
+    .app:not([data-pane=rec],[data-pane=save]) .figbox{position:sticky;top:61px;z-index:20;height:var(--fh);border-bottom:1px solid var(--line)}.app:not([data-pane=rec],[data-pane=save]) .figwrap{padding:12px}
+    .app:not([data-pane=rec],[data-pane=save]) :is(.panel,.panel .card){scroll-margin-top:calc(62px + var(--fh))}
+  }
+  /* 指で押す画面では、押す所を大きくする */
+  @media (pointer:coarse){button,select,input[type=text],input[type=number],.pick,.grp button,.rows .row button,.tint button{min-height:42px}.step button{min-width:42px}.pcell{width:26px;height:26px}}
   @media (max-width:560px){.fx{flex-wrap:wrap}.fx input{flex:1 1 100%;order:3}.ycard .ygrid{grid-template-columns:repeat(2,1fr)}input,select,textarea{font-size:16px !important}}
 </style>
 </head>
 <body>
 <div class="app">
-  <h1 class="brand" id="wmMain"><a href="https://weavescribe.github.io/" target="_blank" rel="noopener" aria-label="WeaveScribe"><svg class="mk" xmlns="http://www.w3.org/2000/svg" viewBox="4 2 56 56"><path d="M19 8V23.4M32 8V12.4M32 21.6V34.4M45 8V23.4M19 32.6V48a6.5 6.5 0 0 0 13 0V43.6M32 48a6.5 6.5 0 0 0 13 0V32.6" fill="none" stroke="#1E6B47" stroke-width="5.6" stroke-linejoin="round"/><circle cx="19" cy="8" r="2.8" fill="#1E6B47"/><circle cx="32" cy="8" r="2.8" fill="#1E6B47"/><circle cx="45" cy="8" r="2.8" fill="#1E6B47"/><path d="M56 17H49.6M40.4 17H23.6M14.4 17H12.5a5.5 5.5 0 0 0 0 11H27.4M36.6 28H51.5a5.5 5.5 0 0 1 0 11H49.6M40.4 39H23.6M14.4 39H8" fill="none" stroke="#E6A900" stroke-width="5.6" stroke-linejoin="round"/><circle cx="56" cy="17" r="2.8" fill="#E6A900"/><circle cx="8" cy="39" r="2.8" fill="#E6A900"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="-2.5 -32.5 251.2 35"><g fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(0 0)" d="M0 -30V-6a6 6 0 0 0 12 0V-30M12 -6a6 6 0 0 0 12 0V-30" stroke="#1E6B47"/><path transform="translate(33 0)" d="M0 -9.5H16V-11a8 8 0 0 0 -16 0V-8a8 8 0 0 0 8 8H13.5" stroke="#1E6B47"/><path transform="translate(57.6 0)" d="M16 -19V0M16 -11a8 8 0 0 0 -16 0V-8a8 8 0 0 0 16 0" stroke="#1E6B47"/><path transform="translate(81.2 0)" d="M0 -19L6.1 -1.6a1.5 1.5 0 0 0 2.8 0L15 -19" stroke="#1E6B47"/><path transform="translate(103.6 0)" d="M0 -9.5H16V-11a8 8 0 0 0 -16 0V-8a8 8 0 0 0 8 8H13.5" stroke="#1E6B47"/><path transform="translate(129 0)" d="M18.5 -30H7.5a7.5 7.5 0 0 0 0 15H11.5a7.5 7.5 0 0 1 0 15H.5" stroke="#E6A900"/><path transform="translate(157 0)" d="M13 -19H8a8 8 0 0 0 -8 8V-8a8 8 0 0 0 8 8H13" stroke="#1E6B47"/><path transform="translate(178.6 0)" d="M0 -19V0M0 -11a8 8 0 0 1 8 -8H9" stroke="#1E6B47"/><path transform="translate(195.6 0)" d="M0 -19V0" stroke="#1E6B47"/><circle cx="195.6" cy="-28" r="2.604" fill="#1E6B47"/><path transform="translate(205.6 0)" d="M0 -30V0M0 -11a8 8 0 0 1 16 0V-8a8 8 0 0 1 -16 0" stroke="#1E6B47"/><path transform="translate(230.2 0)" d="M0 -9.5H16V-11a8 8 0 0 0 -16 0V-8a8 8 0 0 0 8 8H13.5" stroke="#1E6B47"/></g></svg></a></h1>
+  <header class="brand"><h1><a class="home" id="home" href="https://weavescribe.github.io/" aria-label="WeaveScribe"><svg class="mk" xmlns="http://www.w3.org/2000/svg" viewBox="4 2 56 56"><path d="M19 8V23.4M32 8V12.4M32 21.6V34.4M45 8V23.4M19 32.6V48a6.5 6.5 0 0 0 13 0V43.6M32 48a6.5 6.5 0 0 0 13 0V32.6" fill="none" stroke="#1E6B47" stroke-width="5.6" stroke-linejoin="round"/><circle cx="19" cy="8" r="2.8" fill="#1E6B47"/><circle cx="32" cy="8" r="2.8" fill="#1E6B47"/><circle cx="45" cy="8" r="2.8" fill="#1E6B47"/><path d="M56 17H49.6M40.4 17H23.6M14.4 17H12.5a5.5 5.5 0 0 0 0 11H27.4M36.6 28H51.5a5.5 5.5 0 0 1 0 11H49.6M40.4 39H23.6M14.4 39H8" fill="none" stroke="#E6A900" stroke-width="5.6" stroke-linejoin="round"/><circle cx="56" cy="17" r="2.8" fill="#E6A900"/><circle cx="8" cy="39" r="2.8" fill="#E6A900"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="-2.5 -32.5 251.2 35"><g fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(0 0)" d="M0 -30V-6a6 6 0 0 0 12 0V-30M12 -6a6 6 0 0 0 12 0V-30" stroke="#1E6B47"/><path transform="translate(33 0)" d="M0 -9.5H16V-11a8 8 0 0 0 -16 0V-8a8 8 0 0 0 8 8H13.5" stroke="#1E6B47"/><path transform="translate(57.6 0)" d="M16 -19V0M16 -11a8 8 0 0 0 -16 0V-8a8 8 0 0 0 16 0" stroke="#1E6B47"/><path transform="translate(81.2 0)" d="M0 -19L6.1 -1.6a1.5 1.5 0 0 0 2.8 0L15 -19" stroke="#1E6B47"/><path transform="translate(103.6 0)" d="M0 -9.5H16V-11a8 8 0 0 0 -16 0V-8a8 8 0 0 0 8 8H13.5" stroke="#1E6B47"/><path transform="translate(129 0)" d="M18.5 -30H7.5a7.5 7.5 0 0 0 0 15H11.5a7.5 7.5 0 0 1 0 15H.5" stroke="#E6A900"/><path transform="translate(157 0)" d="M13 -19H8a8 8 0 0 0 -8 8V-8a8 8 0 0 0 8 8H13" stroke="#1E6B47"/><path transform="translate(178.6 0)" d="M0 -19V0M0 -11a8 8 0 0 1 8 -8H9" stroke="#1E6B47"/><path transform="translate(195.6 0)" d="M0 -19V0" stroke="#1E6B47"/><circle cx="195.6" cy="-28" r="2.604" fill="#1E6B47"/><path transform="translate(205.6 0)" d="M0 -30V0M0 -11a8 8 0 0 1 16 0V-8a8 8 0 0 1 -16 0" stroke="#1E6B47"/><path transform="translate(230.2 0)" d="M0 -9.5H16V-11a8 8 0 0 0 -16 0V-8a8 8 0 0 0 8 8H13.5" stroke="#1E6B47"/></g></svg></a></h1><a class="howto" id="howto" href="https://weavescribe.github.io/#how" data-t="howL"></a></header>
   <nav class="rail">
     <div class="tabs" role="tablist">
       <button class="tab on" data-pane="yarn"><svg viewBox="0 0 24 24"><path d="M5 3v18M10 3v18M15 3v18M20 3v18"/></svg><span data-t="tabYarn"></span></button>
@@ -237,7 +251,7 @@
     <section class="pane on" id="pane-yarn">
       <h2 data-t="hYarn"></h2>
       <div class="card"><h3 data-t="tplTitle"></h3>
-        <div class="addrow"><select id="tplSel" class="grow"></select><button id="tplLoad" data-t="tplLoadL"></button></div></div>
+        <div class="addrow"><select id="tplSel" class="grow"></select><button id="newFig" data-t="newL"></button></div></div>
       <div class="card"><h3><span data-t="warp"></span><span class="sub" id="warpCount"></span></h3>
         <div class="strip" id="warpRows"></div><div id="warpAdd"></div>
         <div class="field mt tx"><label for="warpText" data-t="textLabel"></label><input type="text" id="warpText"><button id="warpApply" data-t="apply"></button></div>
@@ -369,7 +383,7 @@
       <div class="card"><h3 data-t="savedTitle"></h3>
         <div class="addrow"><input type="text" id="presetName" data-tp="presetNameP" class="grow"><button class="primary" id="presetSave" data-t="saveBtn"></button></div>
         <div class="rows" id="presetRows"></div>
-        <div class="addrow"><label class="check" style="margin:0"><input type="checkbox" class="plain" id="presetAll"><span data-t="selectAll"></span></label><span class="sp"></span><button class="ghost" id="presetDelSel" data-t="delSelected"></button></div>
+        <div class="addrow" id="presetTools"><label class="check" style="margin:0"><input type="checkbox" class="plain" id="presetAll"><span data-t="selectAll"></span></label><span class="sp"></span><button class="ghost" id="presetDelSel" data-t="delSelected"></button></div>
         <div class="note" id="presetNote"></div></div>
       <div class="card"><h3 data-t="fileT"></h3>
         <div class="addrow"><button id="presetExport" class="grow" data-t="exportFile"></button><input type="file" id="presetFile" accept=".json,application/json" hidden><button id="presetImport" class="grow" data-t="importFile"></button></div>
@@ -388,8 +402,8 @@
     <div class="bar">
       <div class="seg"><label class="pick"><input type="checkbox" class="plain" id="pnCloth" checked><span data-t="pnClothL"></span></label><label class="pick"><input type="checkbox" class="plain" id="pnDraft"><span data-t="pnDraftL"></span></label><label class="pick"><input type="checkbox" class="plain" id="pnSection"><span data-t="pnSectionL"></span></label></div>
       <span class="sp"></span>
-      <div class="grp"><button id="undoBtn">↺</button><button id="redoBtn">↻</button></div>
-      <div class="grp"><button id="zoomOut">−</button><button id="zoomLabel" class="zlabel"></button><button id="zoomIn">＋</button></div>
+      <div class="grp" id="hist"><button id="undoBtn"><svg viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3"/></svg></button><button id="redoBtn"><svg viewBox="0 0 24 24"><path d="m15 5 5 5-5 5M20 10H10a5 5 0 0 0 0 10h3"/></svg></button></div>
+      <div class="grp" id="zoomGrp"><button id="zoomOut">−</button><button id="zoomLabel" class="zlabel"></button><button id="zoomIn">＋</button></div>
       <div class="grp"><button id="langJa">日本語</button><button id="langEn">EN</button></div>
       <div class="pop"><button class="primary" id="exBtn" aria-expanded="false" data-t="exBtnL"></button>
         <div class="menu" id="exMenu" hidden>
@@ -402,20 +416,21 @@
           <div class="note" data-t="embedNote" style="margin-top:0"></div><div class="note" id="saveNote"></div>
         </div></div>
     </div>
-    <div class="figwrap" id="figwrap"></div>
+    <div class="figbox" id="figbox"><div class="figwrap" id="figwrap"></div></div>
     <div class="foot">
       <div class="fx"><label for="oneLineBox" data-t="fxL"></label><input type="text" id="oneLineBox" spellcheck="false" autocomplete="off"><button id="oneLineApply" data-t="oneLineApplyL"></button><button class="ghost" id="oneLineCopy" data-t="copyShort"></button></div>
       <div class="stat"><span id="info"></span><span id="dims"></span><span id="checks"></span><span id="oneLineNote"></span></div>
     </div>
   </main>
 </div>
+<div class="toast" id="toast" role="status" hidden></div>
 
 <script>
 "use strict";
 const $ = (id) => document.getElementById(id);
 
 /* ============================ 表示言語 ============================ */
-const VERSION = 'v0.91 β', VERSION_EN = 'v0.91 beta';
+const VERSION = 'v0.92 β', VERSION_EN = 'v0.92 beta';
 const LANGKEY = 'textileWeaveMaker.lang';
 let LANG = 'ja';
 try { LANG = localStorage.getItem(LANGKEY) || (/^ja/i.test(navigator.language) ? 'ja' : 'en'); } catch (e) {}
@@ -534,7 +549,6 @@ const TXT = {
              + 'object number. Sequences are written as space-separated "id:count" units, '
              + 'ready for sequence comparison.'],
   tplTitle: ['ひな型', 'Templates'],
-  tplLoadL: ['読み込む', 'Load'],
   plaitTitle: ['編組・サンダル', 'Plaiting and sandals'],
   twistL: ['撚り', 'Twist'],
   yarnHdr: ['糸', 'Yarn'], patHdr: ['パターン', 'Pattern'],
@@ -645,7 +659,6 @@ const TXT = {
   saved: ['を保存しました。', ' saved.'],
   loaded: ['を呼び出しました。', ' loaded.'],
   imported: ['を読み込みました。', ' imported.'],
-  untitled: ['無題', 'Untitled'],
   imgHint: ['画像を右クリック（iPad は長押し）→「リンク先を別名で保存」を選ぶと、この名前のまま保存できます。「画像を保存」を選んだ場合は名前が変わるので、下の名前をコピーして貼り付けてください。',
             'Right-click the image (long-press on iPad) and choose "Save link as" to keep this file name. If you choose "Save image", the name changes — copy the name below and paste it in.'],
   textHint: ['この名前で保存する（右クリック →「リンク先を別名で保存」）',
@@ -1369,7 +1382,8 @@ function buildSVG(sp, opt){
   if (bar) out.push(barSVG(bar, M.FS, 0, barTop, X, Y));
   out.push(...legendTitleSVG(sp, keys, style, M, dx0, dx1, dy0, dy1, X, Y));
 
-  return finishSVG(sp, opt, {defs, out, dx0, dw, dh, cm, bar, FS: M.FS});
+  return finishSVG(sp, opt, {defs, out, dx0, dw, dh, cm, bar, FS: M.FS,
+    geo: {wb, fy: fb.map(yb), x0, x1, y0, y1, dy1, src: warpSrc, top: isOver}});   // 図の上で糸を選ぶときに使う
 }
 
 /* ============================ 断面図・立体図 ============================ */
@@ -1929,10 +1943,17 @@ const TEMPLATES = [
   {id:'mat',     g:'tgPlait', t:'tplMat',     warp:'W1*8', weft:'K1*8', ui:Object.assign({}, BRAID, {weaveN:2, weaveM:2})},
 ];
 function buildTemplates(){
-  const el = $('tplSel'), cur = el.value;
-  el.innerHTML = [...new Set(TEMPLATES.map(x => x.g))].map(g => `<optgroup label="${esc(t(g))}">`
+  $('tplSel').innerHTML = `<option value="" disabled hidden>${esc(t('tplPick'))}</option>` + [...new Set(TEMPLATES.map(x => x.g))].map(g => `<optgroup label="${esc(t(g))}">`
     + TEMPLATES.filter(x => x.g === g).map(x => `<option value="${x.id}">${esc(t(x.t))}</option>`).join('') + '</optgroup>').join('');
-  if (cur) el.value = cur;
+  markTemplate();
+}
+/* いまの図がひな型のままなら、その名前を欄に出す。手を加えたら「ひな型を選ぶ」に戻す */
+const TKEYS = Object.keys(FLAT).filter(k => !/recKind|sett/.test(k));
+let TSIG = null;
+function markTemplate(){
+  TSIG = TSIG || TEMPLATES.map(x => [x.id, JSON.stringify([parseSeq(x.warp), parseSeq(x.weft), TKEYS.map(k => String(x.ui[k]))])]);
+  const now = $('useGrid').checked ? '' : JSON.stringify([S.warp, S.weft, TKEYS.map(k => { const e = $(k); return String(isCk(e) ? e.checked : e.value); })]);
+  const hit = TSIG.find(x => x[1] === now); $('tplSel').value = hit ? hit[0] : '';
 }
 function applyTemplate(id){
   const tp = TEMPLATES.find(x => x.id === id);
@@ -1990,7 +2011,7 @@ function paintCell(el, val){
 function renderGrid(){
   const box = $('patGrid');
   box.innerHTML = '';
-  box.style.gridTemplateColumns = 'repeat(' + S.warp.length + ', 17px)';
+  box.style.gridTemplateColumns = 'repeat(' + S.warp.length + ', max-content)';
   $('gridSize').textContent = t('gridSizeL') + ' ' + S.warp.length + ' × ' + S.weft.length;
   for (let j = 0; j < S.weft.length; j++){
     for (let i = 0; i < S.warp.length; i++){
@@ -2008,7 +2029,7 @@ function renderGrid(){
 function gridVisible(){ return $('useGrid').checked; }
 /* ---------- 元に戻す / やり直す ---------- */
 let UNDO = [], REDO = [], lastState = null, restoring = false, lastPush = 0;
-const stateStr = () => JSON.stringify(captureState());
+const stateStr = () => { const s = captureState(); delete s.savedAt; return JSON.stringify(s); };   // 時刻を入れると、変わっていなくても別の状態に見える
 function updateHist(){
   $('undoBtn').disabled = !UNDO.length;
   $('redoBtn').disabled = !REDO.length;
@@ -2060,7 +2081,7 @@ const EMBEDDED = !CAN_DOWNLOAD;
 
 function modal(contentNode, closable){
   const ov = document.createElement('div'); ov.className = 'overlay';
-  const sheet = document.createElement('div'); sheet.className = 'sheet';
+  const sheet = document.createElement('div'); sheet.className = 'sheet'; sheet.setAttribute('role', 'dialog'); sheet.ariaModal = 'true';
   sheet.append(contentNode);
   ov.append(sheet); document.body.append(ov);
   if (closable !== false) ov.addEventListener('click', e => { if (e.target === ov) ov.remove(); });
@@ -2260,12 +2281,6 @@ async function renamePreset(oldName, newName){
   refreshPresets(newName);
   $('presetNote').textContent = t('renamedTo') + '\u300c' + newName + '\u300d';
 }
-function loadPreset(n){
-  applyState(loadStore()[n]);
-  $('presetName').value = n;
-  $('presetNote').textContent = '\u300c' + n + '\u300d' + t('loaded'); flashNote($('presetNote'));
-  refreshPresets(n);
-}
 function refreshPresets(current){
   const store = loadStore(), box = $('presetRows');
   const names = Object.keys(store).sort();
@@ -2300,22 +2315,6 @@ function refreshPresets(current){
     box.append(row);
   });
 }
-async function presetSave(){
-  const name = ($('presetName').value.trim() || $('name').value.trim() || t('untitled'));
-  const store = loadStore();
-  if (store[name]
-      && !await confirmBox('\u300c' + name + '\u300d' + t('confirmOverwrite'), t('doOverwrite')))
-    return;
-  store[name] = captureState();
-  if (!saveStore(store)){
-    msgBox(t('errStore'));
-    return;
-  }
-
-  refreshPresets(name);
-  $('presetNote').textContent = '\u300c' + name + '\u300d' + t('saved'); flashNote($('presetNote'));
-}
-
 
 /* ============================ 組織の判定 ============================ */
 /* 織り・編組・意匠図・組織図・断面・点検が、すべてこの 1 つの判定を使う。
@@ -2435,7 +2434,7 @@ function clothPanel(sp, mm, pt){
   const lw = Math.min(0.2, Math.max(SW, LINE_MM * p.dw / mm));
   if (lw > SW) p = buildSVG(Object.assign(a, {lw}), {parts: true});
   const k = mm / p.dw;
-  return {defs: p.defs.join(''), h: p.dh * k, cm: p.cm, bar: p.bar, fsPt: p.FS * k / PT, linePt: lw * k / PT,
+  return {geo: p.geo, defs: p.defs.join(''), h: p.dh * k, cm: p.cm, bar: p.bar, fsPt: p.FS * k / PT, linePt: lw * k / PT,
           mag: p.cm.x || p.cm.y ? k / ((p.cm.x || p.cm.y) * 10) : null, realCm: p.dw * (p.cm.x || p.cm.y || 0),
           aniso: p.cm.x && p.cm.y ? p.cm.y / p.cm.x : null,
           body: `<g transform="scale(${k.toFixed(5)}) translate(${nz(-p.dx0)} 0)">${p.out.join('')}</g>`};
@@ -2501,7 +2500,7 @@ function buildFigure(sp, opt){
   const cloth = sp.pnCloth !== false || !side.length;
   if (!sp.figMm && !side.length && !sp.letters){
     const p = buildSVG(sp, {parts: true});
-    return {svg: finishSVG(sp, opt, p), W: p.dw, H: p.dh, mm: 0, cloth: {cm: p.cm, aniso: p.cm.x && p.cm.y ? p.cm.y / p.cm.x : null, bar: p.bar}};
+    return {svg: finishSVG(sp, opt, p), W: p.dw, H: p.dh, mm: 0, cloth: {geo: p.geo, cm: p.cm, aniso: p.cm.x && p.cm.y ? p.cm.y / p.cm.x : null, bar: p.bar}};
   }
   const edge = 1, full = sp.figMm || 150, W = full - edge * 2, pt = sp.figPt || 8, gut = 5, head = sp.letters ? pt * PT * 1.7 : 0;
   const row = sp.pnLayout !== 'col', beside = cloth && side.length && row;
@@ -2632,7 +2631,7 @@ const CTRLS = ['modeMono','bg','patWeight','gapWarp','gapWeft','sett','selvedge'
   'pnCloth','pnDraft','pnSection','pnLayout','draftRange','letters',
   'figW','figWmm','figDpi','figPt','figFont','scaleBar','barCm'];
 const YF = {mat:'mt_', spin:'sp_', ply:'pl_', plyN:'pn_', dia:'dia_', ang:'an_', make:'mk_', ident:'id_'};
-let DEFAULTS = {}, MEAS = [];
+let DEFAULTS = {}, MEAS = [], CUR = null;
 const isCk = el => el.type === 'checkbox' || el.type === 'radio';
 function captureState(){
   const st = {version: 3, app: VERSION, savedAt: Date.now(), warp: S.warp, weft: S.weft,
@@ -2650,6 +2649,7 @@ function captureState(){
 /* 古い保存データに無い項目は初期値に戻す。前の資料の記録が次の資料に残らないようにするため */
 function applyState(st){
   if (!st || !Array.isArray(st.warp) || !Array.isArray(st.weft)){ msgBox(t('errFile')); return; }
+  CUR = null;                                             // どの保存図を開いているかは、開いた所で入れ直す
   const ui = Object.assign({}, st.ui);
   if (ui.selvedge === 'loop') ui.selvedge = 'both';
   S.warp = st.warp.map(u => u.slice()); S.weft = st.weft.map(u => u.slice());
@@ -3137,7 +3137,10 @@ Object.assign(TXT, {
   hPaper: ['論文の図にする', 'Prepare for publication'], 
   hSave: ['保存と受け渡し', 'Library and exchange'], 
   autoL: ['自動', 'Auto'], yesL: ['対称', 'yes'], noL: ['非対称', 'no'], close: ['閉じる', 'Close'],
-  tplLoadL: ['読み込む', 'Load'], apply: ['反映', 'Apply'],
+  tplPick: ['ひな型を選ぶ', 'Choose a template'], newL: ['新しい図', 'New'], newTip: ['記録も含めて、初めの状態に戻す', 'Start again from an empty record'], newDone: ['新しい図にしました', 'New diagram'],
+  howL: ['使い方', 'How to use'], figN: ['図 ', 'Diagram '], tplDone: ['に入れ替えました', ' loaded'], clearedL: ['をすべて消しました', ' cleared'],
+  savedT: ['を保存しました', ' saved'], openedT: ['を開きました', ' opened'], exported: ['を書き出しました', ' exported'],
+  recall: ['開く', 'Open'], rename: ['名前を変える', 'Rename'], copyBody: ['コピー', 'Copy'], cntWarpL: ['経糸の密度', 'Warp count'], cntWeftL: ['緯糸の密度', 'Weft count'], apply: ['反映', 'Apply'],
   rkBasket: ['籠・敷物（組み）', 'Basketry / matting'],
   plaitTitle: ['網代（組み）', 'Plaiting'],
   tgCloth: ['布', 'Cloth'], tgPlait: ['組み', 'Plaiting'],
@@ -3215,7 +3218,7 @@ Object.assign(TXT, {
   pmSetScale: ['縮尺を決める', 'Set scale'], pmCount: ['本数', 'Threads'], pmAsLen: ['長さに入れる', 'Use as length'], pmAsWid: ['幅に入れる', 'Use as width'], pmTwist: [' 方向', ' twist'],
 });
 // 引用に書く所在
-const HOME = 'https://weavescribe.github.io/';
+const HOME = 'https://weavescribe.github.io/', LINK = /^http/.test(location.protocol) && /\/app\.html$/.test(location.pathname) ? './' : HOME;
 
 function applyLang(){
   const keep = READY ? captureState() : null;       // 欄を作り直すので、いまの内容を持ち越す
@@ -3223,24 +3226,25 @@ function applyLang(){
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
   document.querySelectorAll('[data-tp]').forEach(el => { el.placeholder = t(el.dataset.tp); });
   document.title = t('appName'); $('ver').textContent = VERSION;
+  $('home').href = LINK; $('howto').href = LINK + '#how';
   $('langJa').className = LANG === 'ja' ? 'on' : ''; $('langEn').className = LANG === 'en' ? 'on' : '';
   $('presetNote').textContent = ''; $('saveNote').textContent = '';
   if (EMBEDDED) getDL().then(dl => { if (!dl) $('saveNote').textContent = t('saveNoteNoDl'); });
   $('eyeHex').textContent = t('eyeHint');
   [['undoBtn', t('undoL') + ' (⌘Z)'], ['redoBtn', t('redoL') + ' (⇧⌘Z)'], ['zoomIn', t('zoomInL')], ['zoomOut', t('zoomOutL')], ['zoomLabel', t('fitHint')]]
     .forEach(([id, s]) => { $(id).title = s; $(id).setAttribute('aria-label', s); });
-  [['warpText', 'warpNote'], ['weftText', 'warpNote'], ['gapWarp', 'settNote'], ['gapWeft', 'settNote'], ['weaveShift', 'weaveNote'], ['applyMeas', 'measHint'], ['wifSave', 'wifTip']]
+  [['warpText', 'warpNote'], ['weftText', 'warpNote'], ['gapWarp', 'settNote'], ['gapWeft', 'settNote'], ['weaveShift', 'weaveNote'], ['applyMeas', 'measHint'], ['wifSave', 'wifTip'], ['newFig', 'newTip']]
     .forEach(([id, k]) => { $(id).title = t(k); });
   buildColorRows(); buildYarnRec(); buildStrapCol(); buildTemplates(); buildBinds();
   fillSel('mType', ['warp', 'weft', 'dia', 'ang'].map(k => [k, t('m_' + k)])); fillSel('mYarn', colorOpts());
   $('descLang').value = LANG;
   $('citeText').textContent = `Sato, R. ${VDATE.slice(0, 4)}. ${t('appName')}, ${VERSION_EN}. ${HOME}`;
-  if (keep) applyState(keep);
-  refreshPresets();
+  if (keep){ const c = CUR; applyState(keep); CUR = c; }
+  refreshPresets(CUR);
   try { localStorage.setItem(LANGKEY, LANG); } catch (e) {}
 }
 let READY = false;
-const VDATE = '2026-12-30';
+const VDATE = '2026-12-31';
 function fillSel(id, opts){ const v = $(id).value; $(id).innerHTML = opts.map(([a, b]) => `<option value="${esc(a)}">${esc(b)}</option>`).join(''); if (v) $(id).value = v; }
 
 /* ============================ 糸の並び（色の帯） ============================ */
@@ -3277,6 +3281,7 @@ function paintSel(kind){
     b.classList.toggle('sel', on); b.classList.toggle('a', on && i === s[0]); b.classList.toggle('z', on && i === s[1]);
     b.setAttribute('aria-pressed', on); b.tabIndex = i === (s ? s[0] : 0) ? 0 : -1;
   });
+  markFig();
 }
 function showThr(kind, i){                                // 選んだ糸・足した糸が帯の外なら、見える所まで送る
   const box = $(kind + 'Rows'), b = box.children[i]; if (!b) return;
@@ -3297,6 +3302,7 @@ function bindStrip(kind){                                 // なぞって範囲�
   box.addEventListener('pointerup', () => { if (drag) renderTools(kind); from = -1; });
   box.addEventListener('click', e => { if (drag){ e.stopPropagation(); drag = false; } }, true);
   box.addEventListener('keydown', e => {
+    if (/^(Delete|Backspace)$/.test(e.key) && SEL[kind]){ e.preventDefault(); const [a, b] = SEL[kind]; S[kind].splice(a, b - a + 1); SEL[kind] = null; sync(kind); return; }
     const l = all(), c = l.indexOf(e.target), n = {ArrowLeft: c - 1, ArrowRight: c + 1, Home: 0, End: l.length - 1}[e.key];
     if (c < 0 || n === undefined) return;
     e.preventDefault(); const i = Math.max(0, Math.min(l.length - 1, n));
@@ -3358,7 +3364,7 @@ function renderTools(kind){
     [btn(t('reverseL'), t('reverseHint'), () => { S[kind] = copy().reverse(); sync(kind); }),
      btn(t(kind === 'warp' ? 'mirrorLR' : 'mirrorTB'), t('mirrorHint'), () => { S[kind] = copy().concat(copy().reverse()); sync(kind); }),
      btn(t('mirrorCenterL'), t('mirrorCenterHint'), () => { if (arr.length > 1){ S[kind] = copy().concat(copy().slice(0, -1).reverse()); sync(kind); } }),
-     btn(t('clearAllL'), '', () => { S[kind] = []; sync(kind); })].forEach(b => { b.className = 'ghost'; r2.append(b); });
+     btn(t('clearAllL'), '', () => { asOne(() => { S[kind] = []; sync(kind); }); toast(t(kind === 'warp' ? 'warp' : 'weft') + t('clearedL'), true); })].forEach(b => { b.className = 'ghost'; r2.append(b); });
     wrap.append(r2);
   }
   box.replaceChildren(wrap);
@@ -3409,7 +3415,7 @@ function drawFigure(){
     FIG = buildFigure(sp);
     $('figwrap').innerHTML = FIG.svg;
     $('info').textContent = counts();
-    applyZoom();
+    applyZoom(); markFig();
   } catch (e){ FIG = null; $('info').textContent = e.message; $('dims').textContent = $('checks').textContent = ''; return; }
   const F = FIG, c = F.cloth, warn = [];
   if (F.mm){
@@ -3427,6 +3433,112 @@ function drawFigure(){
   if (F.mm && c && c.linePt < 0.2) warn.push(t('ckLine'));
   $('checks').className = warn.length ? 'warn' : 'ok'; $('checks').textContent = warn.join('　') || t('ckOk');
 }
+/* 図の糸を押して選ぶ（「糸」のタブを開いているとき）。印は画面だけのもので、書き出す図には入らない */
+function clothG(){
+  const svg = $('figwrap').querySelector('svg'), G = FIG && FIG.cloth && FIG.cloth.geo;
+  return !svg || !G ? null : {G, g: FIG.mm || svg.querySelector('g[transform^="scale("]') ? svg.querySelector('g[transform^="scale("]') : svg};
+}
+function figAt(e){
+  const c = clothG(); if (!c) return null;
+  const {G, g} = c, p = new DOMPoint(e.clientX, e.clientY).matrixTransform(g.getScreenCTM().inverse()), x = p.x, y = G.dy1 - p.y;
+  const i = y < G.y0 || y > G.y1 ? -1 : G.wb.findIndex(b => x >= b[0] && x <= b[1]), j = x < G.x0 || x > G.x1 ? -1 : G.fy.findIndex(b => y >= b[0] && y <= b[1]);
+  if (i < 0 && j < 0) return null;
+  return j < 0 || (i >= 0 && G.top(i, j)) ? ['warp', G.src[i]] : ['weft', j];
+}
+let HOVER = null;
+function markFig(){
+  const c = clothG(), on = PANE === 'yarn' && !!c; $('figwrap').classList.toggle('pick', on);
+  $('figwrap').querySelectorAll('.pickm').forEach(x => x.remove()); if (!on) return;
+  const {G, g} = c, box = (kind, a, b, cls) => {
+    let x0 = G.x0, x1 = G.x1, y0 = G.y0, y1 = G.y1;
+    if (kind === 'warp'){ const l = G.wb.filter((_, i) => G.src[i] >= a && G.src[i] <= b); if (!l.length) return; x0 = l[0][0]; x1 = l[l.length - 1][1]; }
+    else { const l = G.fy.slice(a, b + 1); if (!l.length) return; y0 = Math.min(...l.map(v => v[0])); y1 = Math.max(...l.map(v => v[1])); }
+    const r = document.createElementNS('http://www.w3.org/2000/svg', 'g'), q = `x="${x0}" y="${G.dy1 - y1}" width="${x1 - x0}" height="${y1 - y0}" rx=".22"`;
+    r.setAttribute('class', 'pickm ' + cls); r.innerHTML = `<rect ${q}/><rect ${q}/>`; g.append(r);
+  };
+  if (HOVER) box(HOVER[0], HOVER[1], HOVER[1], 'hov');
+  ['warp', 'weft'].forEach(k => { if (SEL[k]) box(k, SEL[k][0], SEL[k][1], 'sel'); });
+}
+function bindFig(){
+  const narrow = matchMedia('(max-width:940px)'), place = () => { if (narrow.matches) $('figbox').append($('hist')); else $('zoomGrp').before($('hist')); };   // 縦積みでは図の隅に置き、いつでも戻せるようにする
+  narrow.addEventListener('change', place); place();
+  const w = $('figwrap'), hov = h => { if (String(h) !== String(HOVER)){ HOVER = h; markFig(); } };
+  w.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && PANE === 'yarn') hov(figAt(e)); });
+  w.addEventListener('pointerleave', () => hov(null));
+  w.addEventListener('click', e => {
+    if (PANE !== 'yarn' || !clothG()) return;
+    const h = figAt(e), kind = h && h[0], other = kind === 'warp' ? 'weft' : 'warp', s = h && SEL[kind];
+    if (!h) SEL.warp = SEL.weft = null;
+    else {
+      SEL[other] = null;
+      if (e.shiftKey && s) pick(kind, ANCH[kind], h[1]); else { SEL[kind] = s && s[0] === h[1] && s[1] === h[1] ? null : [h[1], h[1]]; ANCH[kind] = h[1]; }
+    }
+    ['warp', 'weft'].forEach(k => { paintSel(k); renderTools(k); });
+    if (h){ $(kind + 'Rows').closest('.card').scrollIntoView({block: 'nearest'}); showThr(kind, h[1]); }
+  });
+}
+
+/* ============================ 描きかけを残す・知らせる ============================ */
+const WORKKEY = 'textileWeaveMaker.work';
+let PANE = 'yarn', BASE = '', workT = null, toastT = null, toastAt = null;
+function writeWork(){                                     // 初めのままなら残さない
+  clearTimeout(workT); if (!READY || !BASE) return;
+  try {
+    if (stateStr() === BASE) localStorage.removeItem(WORKKEY);
+    else localStorage.setItem(WORKKEY, JSON.stringify({st: captureState(), pane: PANE, cur: CUR, name: $('presetName').value}));
+  } catch (e) {}
+}
+const keepWork = () => { clearTimeout(workT); workT = setTimeout(writeWork, 400); };
+function readWork(){
+  let w = null; try { w = JSON.parse(localStorage.getItem(WORKKEY)); } catch (e) {}
+  if (!w || !w.st || !Array.isArray(w.st.warp) || !Array.isArray(w.st.weft)) return;
+  try { applyState(w.st); } catch (e){ applyState(JSON.parse(BASE)); return; }
+  $('presetName').value = w.name || ''; CUR = w.cur || null; if ($('pane-' + w.pane)) pane(w.pane, true);
+}
+const asOne = fn => { lastPush = 0; fn(); lastPush = 0; };   // 「元に戻す」1 回で戻る区切り
+const quote = s => LANG === 'en' ? '“' + s + '” ' : '「' + s + '」';
+const hideToast = () => { clearTimeout(toastT); $('toast').hidden = true; toastAt = null; };
+function toast(s, canUndo){
+  const b = $('toast'), m = document.createElement('span'); m.textContent = s.replace('” ', '”').replace(/”(?=\S)/, '” '); b.replaceChildren(m);
+  if (canUndo) b.append(btn(t('undoL'), '', () => { hideToast(); undo(); }));
+  b.hidden = false; toastAt = canUndo ? lastState : null; clearTimeout(toastT); toastT = setTimeout(hideToast, canUndo ? 9000 : 3500);
+}
+function pane(id, quiet){
+  PANE = id; HOVER = null; document.querySelector('.app').dataset.pane = id;
+  document.querySelectorAll('.tab').forEach(x => { const a = x.dataset.pane === id; x.classList.toggle('on', a); x.setAttribute('aria-current', a ? 'page' : 'false'); });
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + id));
+  const p = document.querySelector('.panel'); p.scrollTop = 0; markFig(); keepWork();
+  if (!quiet && matchMedia('(max-width:940px)').matches) p.scrollIntoView({block: 'start'});   // 縦積みの画面では設定欄が図の下にある
+}
+function newFigure(){ asOne(() => applyState(JSON.parse(BASE))); $('presetName').value = ''; toast(t('newDone'), true); }
+function pickTemplate(){ const e = $('tplSel'), n = e.selectedOptions[0].textContent; asOne(() => applyTemplate(e.value)); toast(quote(n) + t('tplDone'), true); }
+function loadPreset(n){
+  asOne(() => applyState(loadStore()[n])); $('presetName').value = n; CUR = n;
+  refreshPresets(n); keepWork(); toast(quote(n) + t('openedT'), true);
+}
+/* 名前が空なら番号を付ける。いま開いている図は確かめずに上書きし、別の図のときだけ尋ねる */
+async function presetSave(){
+  const store = loadStore(); let name = $('presetName').value.trim() || $('recNo').value.trim();
+  if (!name){ let i = 1; while (store[t('figN') + i]) i++; name = t('figN') + i; }
+  if (store[name] && name !== CUR && !await confirmBox(quote(name) + t('confirmOverwrite'), t('doOverwrite'))) return;
+  store[name] = captureState();
+  if (!saveStore(store)){ msgBox(t('errStore')); return; }
+  $('presetName').value = name; CUR = name; refreshPresets(name); keepWork(); toast(quote(name) + t('savedT'));
+}
+/* いまの設定では効かない欄を薄くする */
+function syncOff(){
+  const v = id => $(id).value, c = id => $(id).checked, pat = c('modeMono') || keysOf(S).some(k => v('h_' + k) && v('h_' + k) !== 'none');
+  const off = (id, ok) => { const e = $(id); e.disabled = !ok; const f = e.closest('.field,.check'); if (f) f.classList.toggle('off', !ok); };
+  off('legendMode', c('legend')); off('barCm', c('scaleBar')); off('patWeight', pat); off('figDpi', v('figW') !== 'free');
+  off('pnLayout', c('pnCloth') && (c('pnDraft') || c('pnSection'))); off('draftRange', c('pnDraft'));
+  off('selvedge', !c('plait')); off('warpEnd', !c('plait')); off('selvStart', !c('plait') && v('selvedge') !== 'none'); off('weaveShift', v('weaveKind') === 'shift');
+  off('csvMeas', MEAS.length);
+}
+function syncSaved(){
+  const some = Object.keys(loadStore()).length > 0; $('presetTools').hidden = !some; $('csvAll').disabled = !some;
+  $('presetDelSel').disabled = !checkedPresets().length; $('plateMake').disabled = $('tableMake').disabled = !PLATE.size;
+}
+const menu = o => { $('exMenu').hidden = !o; $('exBtn').setAttribute('aria-expanded', o); };
 function draw(){
   if (!READY) return;
   if (gridVisible()){ ensureGrid(true); $('gridBox').style.display = 'block'; renderGrid(); } else $('gridBox').style.display = 'none';
@@ -3434,7 +3546,8 @@ function draw(){
   $('bindName').textContent = bindingOf(captureState());
   $('sandalRow').hidden = !$('sandal').checked;       // サンダルの作図は未完成。以前に保存した図を開いたときだけ欄を出す
   $('figWmm').hidden = $('figW').value !== 'custom'; $('revW').hidden = $('revWK').value === 'none'; $('revF').hidden = $('revFK').value === 'none';
-  showDesc(); noteChange();
+  syncOff(); markTemplate(); showDesc(); noteChange(); keepWork();
+  if (toastAt !== null && lastState !== toastAt) hideToast();
 }
 function showDesc(){
   const st = captureState(), lang = $('descLang').value;
@@ -3562,9 +3675,10 @@ function renderPlateRows(names){
   names.forEach(n => {
     const l = document.createElement('label'); l.className = 'row';
     const c = document.createElement('input'); c.type = 'checkbox'; c.className = 'plain'; c.checked = PLATE.has(n);
-    c.onchange = () => { c.checked ? PLATE.add(n) : PLATE.delete(n); };
+    c.onchange = () => { c.checked ? PLATE.add(n) : PLATE.delete(n); syncSaved(); };
     const s = document.createElement('span'); s.className = 'pname'; s.textContent = n; l.append(c, s); box.append(l);
   });
+  setTimeout(syncSaved);                                // 保存した図の有無で使えるボタンをそろえる
 }
 function chosen(){ const st = loadStore(), n = [...PLATE].filter(x => st[x]).sort(); if (!n.length) msgBox(t('pickSaved')); return {st, n}; }
 function openPlate(){
@@ -3618,7 +3732,11 @@ async function saveFig(kind, name, make, o){
   } catch (e){ msgBox(t('errImg')); }
 }
 const fileName = () => safeName($('name').value.trim() || 'textile_weave_diagram');
-const saveMain = kind => { const sp = spec(); return saveFig(kind, fileName(), opt => buildFigure(sp, opt), {mm: sp.figMm, px: Math.max(400, Math.min(8000, +$('pxw').value || 2400)), meta: $('embed').checked ? metaOf(captureState()) : ''}); };
+const saveMain = async kind => {
+  const b = ['saveSvg', 'savePng', 'saveJpg'].map($); b.forEach(x => { x.disabled = true; });
+  try { await saveMain1(kind); if (CAN_DOWNLOAD){ menu(false); toast(fileName() + '.' + kind + t('exported')); } } finally { b.forEach(x => { x.disabled = false; }); }
+};
+const saveMain1 = kind => { const sp = spec(); return saveFig(kind, fileName(), opt => buildFigure(sp, opt), {mm: sp.figMm, px: Math.max(400, Math.min(8000, +$('pxw').value || 2400)), meta: $('embed').checked ? metaOf(captureState()) : ''}); };
 async function openFigure(file){
   let s = null;
   try {
@@ -3626,7 +3744,7 @@ async function openFigure(file){
     else s = readPngMeta(new Uint8Array(await file.arrayBuffer()));
     if (s) s = JSON.parse(s).state;
   } catch (e){ s = null; }
-  if (s) applyState(s); else msgBox(t('noMeta'));
+  if (s){ asOne(() => applyState(s)); toast(quote(file.name) + t('openedT'), true); } else msgBox(t('noMeta'));
 }
 function copyFrom(el, b){ el.focus(); el.select(); try { document.execCommand('copy'); } catch (e) {} const s = b.textContent; b.textContent = t('copied'); setTimeout(() => { b.textContent = s; }, 1400); }
 
@@ -3638,13 +3756,8 @@ function boot(){
   CTRLS.forEach(id => { const el = $(id); DEFAULTS[id] = isCk(el) ? el.checked : el.value; });
   bindStrip('warp'); bindStrip('weft');
   READY = true;
-  $('tplSel').value = 'stripe'; applyTemplate('stripe');
-  const pane = id => {
-    document.querySelectorAll('.tab').forEach(x => { const a = x.dataset.pane === id; x.classList.toggle('on', a); x.setAttribute('aria-current', a ? 'page' : 'false'); });
-    document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + id));
-    const p = document.querySelector('.panel'); p.scrollTop = 0;
-    if (matchMedia('(max-width:940px)').matches) p.scrollIntoView({block: 'start'});   // 縦積みの画面では設定欄が図の下にある
-  };
+  applyTemplate('stripe'); BASE = stateStr(); readWork(); UNDO = []; REDO = []; lastState = stateStr(); updateHist(); bindFig();
+  addEventListener('pagehide', writeWork); document.addEventListener('visibilitychange', () => { if (document.hidden) writeWork(); });
   document.querySelectorAll('.tab').forEach(x => { x.onclick = () => pane(x.dataset.pane); });
   $('langJa').onclick = () => { LANG = 'ja'; applyLang(); }; $('langEn').onclick = () => { LANG = 'en'; applyLang(); };
   ['warp', 'weft'].forEach(k => { $(k + 'Apply').onclick = () => applyText(k); on(k + 'Text', 'keydown', e => { if (e.key === 'Enter') applyText(k); }); });
@@ -3660,8 +3773,11 @@ function boot(){
   document.addEventListener('mouseup', () => { if (PAINT !== null){ PAINT = null; draw(); } });
   $('undoBtn').onclick = undo; $('redoBtn').onclick = redo;
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') $('exMenu').hidden = true;
-    if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== 'z') return;
+    const ov = [...document.querySelectorAll('.overlay')].pop(), key = e.key.toLowerCase();
+    if (e.key === 'Escape'){ if (ov) ov.querySelector('.dlgrow button, .bar2 > button:last-child').click(); else menu(false); return; }
+    if (!(e.metaKey || e.ctrlKey)) return;
+    if (key === 's' && !e.shiftKey && !e.altKey){ e.preventDefault(); if (!ov) presetSave(); return; }
+    if (key !== 'z' || ov) return;
     const el = document.activeElement;
     if (el && /INPUT|TEXTAREA/.test(el.tagName) && !el.readOnly && !isCk(el)) return;
     e.preventDefault(); e.shiftKey ? redo() : undo();
@@ -3669,11 +3785,11 @@ function boot(){
   $('zoomIn').onclick = () => setZoom((ZOOM || 1) * 1.25); $('zoomOut').onclick = () => setZoom((ZOOM || 1) / 1.25); $('zoomLabel').onclick = () => setZoom(0);
   $('figwrap').addEventListener('wheel', e => { if (e.ctrlKey || e.metaKey){ e.preventDefault(); setZoom((ZOOM || 1) * (e.deltaY < 0 ? 1.12 : 1 / 1.12)); } }, {passive: false});
   const fitRO = new ResizeObserver(applyZoom); fitRO.observe($('figwrap'));
-  $('exBtn').onclick = () => { $('exMenu').hidden = !$('exMenu').hidden; $('exBtn').setAttribute('aria-expanded', !$('exMenu').hidden); };
-  document.addEventListener('mousedown', e => { if (!e.target.closest('.pop')) $('exMenu').hidden = true; });
+  $('exBtn').onclick = () => menu($('exMenu').hidden);
+  document.addEventListener('mousedown', e => { if (!e.target.closest('.pop')) menu(false); });
   $('saveSvg').onclick = () => saveMain('svg'); $('savePng').onclick = () => saveMain('png'); $('saveJpg').onclick = () => saveMain('jpg');
   $('bgWhite').onclick = () => { $('bg').value = '#ffffff'; draw(); };
-  $('tplLoad').onclick = () => applyTemplate($('tplSel').value);
+  on('tplSel', 'change', pickTemplate); $('newFig').onclick = newFigure;
   $('oneLineApply').onclick = applyOneLine; on('oneLineBox', 'keydown', e => { if (e.key === 'Enter') applyOneLine(); if (e.key === 'Escape'){ $('oneLineBox').blur(); showOneLine(); } });
   on('oneLineBox', 'input', () => { $('oneLineNote').textContent = ''; });
   $('oneLineCopy').onclick = () => copyFrom($('oneLineBox'), $('oneLineCopy'));
@@ -3688,10 +3804,11 @@ function boot(){
   const file = (b, i, fn) => { $(b).onclick = () => $(i).click(); $(i).onchange = e => { if (e.target.files.length) fn(e.target.files); e.target.value = ''; }; };
   file('impBtn', 'impFile', importRecord); $('impSel').onchange = () => applyImported(+$('impSel').value);
   file('figOpen', 'figFile', f => openFigure(f[0])); file('photoBtn', 'photo', f => loadPhoto(f[0]));
-  file('presetImport', 'presetFile', async f => { const n = f[0].name; try { applyState(JSON.parse(await f[0].text())); $('presetNote').textContent = n + t('imported'); } catch (e){ msgBox(t('errFile')); } });
+  file('presetImport', 'presetFile', async f => { try { const st = JSON.parse(await f[0].text()); if (!st || !Array.isArray(st.warp)) throw 0; asOne(() => applyState(st)); toast(quote(f[0].name) + t('openedT'), true); } catch (e){ msgBox(t('errFile')); } });
   $('presetExport').onclick = () => saveText(JSON.stringify(captureState(), null, 2), safeName($('presetName').value.trim() || $('name').value.trim() || 'weave') + '.weave.json', 'application/json');
   $('presetSave').onclick = presetSave; $('presetDelSel').onclick = () => delPresets(checkedPresets());
-  $('presetAll').onclick = () => document.querySelectorAll('#presetRows input[type=checkbox]').forEach(c => { c.checked = $('presetAll').checked; });
+  $('presetAll').onclick = () => { document.querySelectorAll('#presetRows input[type=checkbox]').forEach(c => { c.checked = $('presetAll').checked; }); syncSaved(); }; on('presetRows', 'change', syncSaved);
+  on('presetName', 'keydown', e => { if (e.key === 'Enter') presetSave(); });
   $('photoClear').onclick = () => { $('photoWrap').style.display = 'none'; const c = $('pcanvas'); c.width = c.height = 0; };
   on('pcanvas', 'mousemove', e => pickAt(e, false)); on('pcanvas', 'click', e => pickAt(e, true));
   const card = $('photoCard');

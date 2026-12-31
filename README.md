@@ -1,6 +1,6 @@
 <h1><picture><source media="(prefers-color-scheme: dark)" srcset="logo/logo_dark.svg"><img src="logo/logo.svg" alt="WeaveScribe" width="360"></picture></h1>
 
-**https://weavescribe.github.io/** (beta 0.91)
+**https://weavescribe.github.io/** (beta 0.92)
 
 [日本語](#日本語)
 
@@ -10,7 +10,7 @@ WeaveScribe records archaeological textiles and plaited work, and draws weave di
 
 ## Use
 
-Open https://weavescribe.github.io/. Nothing is installed. The whole application is the single file `app.html`; download it and open it to work offline. Photographs and records are not sent anywhere; saved figures stay in your browser. The interface is in Japanese and English.
+Open https://weavescribe.github.io/. Nothing is installed. The whole application is the single file `app.html`; download it and open it to work offline. Photographs and records are not sent anywhere; saved and unfinished figures stay in your browser. The interface is in Japanese and English.
 
 | Tab | |
 |---|---|
@@ -48,7 +48,7 @@ Example: `| (A4 B4)*2 A4 | ; B18 ~ ; 1/1`
 
 ## Citation
 
-> Sato, R. 2026. *WeaveScribe*, v0.91 beta. https://weavescribe.github.io/
+> Sato, R. 2026. *WeaveScribe*, v0.92 beta. https://weavescribe.github.io/
 
 Please give the version number.
 
@@ -62,6 +62,7 @@ Claude (Anthropic), a generative AI, was used to write the code. The author plan
 
 ## Version
 
+- **0.92 beta** (2026-12-31) Unfinished work is kept in the browser. Threads can be picked on the figure itself. Changes can be undone from the notice. The figure stays in view on phones.
 - **0.91 beta** (2026-12-30) First version in this repository.
 
 ## Licence
@@ -76,7 +77,7 @@ Claude (Anthropic), a generative AI, was used to write the code. The author plan
 
 ## 使い方
 
-https://weavescribe.github.io/ を開く。インストールは要らない。アプリは `app.html` 1 つで完結し、ダウンロードして開けばオフラインでも使える。写真や記録が外部に送られることはなく、保存した図はそのブラウザの中に残る。画面は日本語と英語。
+https://weavescribe.github.io/ を開く。インストールは要らない。アプリは `app.html` 1 つで完結し、ダウンロードして開けばオフラインでも使える。写真や記録が外部に送られることはなく、保存した図と描きかけの図はそのブラウザの中に残る。画面は日本語と英語。
 
 | タブ | |
 |---|---|
@@ -114,7 +115,7 @@ https://weavescribe.github.io/ を開く。インストールは要らない。�
 
 ## 引用
 
-> Sato, R. 2026. *WeaveScribe*, v0.91 beta. https://weavescribe.github.io/
+> Sato, R. 2026. *WeaveScribe*, v0.92 beta. https://weavescribe.github.io/
 
 版の番号を添えること。
 
@@ -128,6 +129,7 @@ https://weavescribe.github.io/ を開く。インストールは要らない。�
 
 ## バージョン
 
+- **0.92 beta** (2026-12-31) 描きかけの図をブラウザに残す。図の中の糸を押して選べる。入れ替えや消去をその場で戻せる。スマートフォンで図を見ながら直せる。
 - **0.91 beta** (2026-12-30) このリポジトリでの最初の版。
 
 ## ライセンス

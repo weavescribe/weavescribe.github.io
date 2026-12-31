@@ -88,21 +88,24 @@
   .grow{flex:1}
 
   /* 糸の並び：色の帯をそのまま触る */
-  .strip{display:flex;flex-wrap:wrap;gap:6px 3px;padding:10px;background:var(--tint);border-radius:6px;max-height:232px;overflow-y:auto}
-  .strip .empty{color:var(--sub);padding:14px 4px}
-  .thr{display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px 3px 1px;border:1px solid transparent;border-radius:5px;background:none;min-height:0}
-  .thr:hover{border-color:var(--line-2)}
-  .thr span{display:flex;gap:1px}
-  .thr i{display:block;width:9px;height:36px;border-radius:3px;border:1px solid rgba(28,28,27,.35)}
-  .thr b{font-size:13px;line-height:1.2;font-weight:400;color:var(--sub);font-variant-numeric:tabular-nums}
-  .thr.sel{background:#fff;border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-  .thr.sel b{color:var(--accent);font-weight:700}
+  .strip{display:flex;height:76px;padding:11px 10px 0;background:var(--tint);border-radius:6px;overflow-x:auto;overflow-y:hidden;user-select:none;-webkit-user-select:none}
+  .strip::-webkit-scrollbar{height:7px}.strip::-webkit-scrollbar-thumb{background:#C2C2BD;border-radius:4px;border:1px solid var(--tint)}
+  .strip .empty{color:var(--sub);padding:9px 4px}
+  .thr{flex:var(--n) 0 calc(var(--n)*5px + 2px);max-width:calc(var(--n)*12px + 3px);height:34px;min-height:0;padding:0 1px;border:0;border-radius:2px;background:none;position:relative;display:block;cursor:pointer}
+  .thr span{display:flex;height:34px}
+  .thr i{flex:1;border:1px solid rgba(28,28,27,.5);border-radius:2px}.thr i+i{margin-left:-1px}
+  .thr:hover i{border-color:var(--accent)}.thr:hover{background:none}
+  .thr b{position:absolute;left:50%;top:39px;transform:translateX(-50%);font-size:12px;line-height:1.2;font-weight:400;color:var(--sub);font-variant-numeric:tabular-nums;pointer-events:none}
+  .strip.has .thr:not(.sel) span{opacity:.4}
+  .thr.sel::before{content:"";position:absolute;inset:-5px 0;border:solid var(--accent);border-width:2px 0;pointer-events:none}
+  .thr.sel.a::before{border-left-width:2px;left:-2px;border-radius:4px 0 0 4px}.thr.sel.z::before{border-right-width:2px;right:-2px;border-radius:0 4px 4px 0}.thr.sel.a.z::before{border-radius:4px}
+  .thr.sel b{color:var(--accent);font-weight:700}.thr:focus-visible{outline:2px solid var(--ink);outline-offset:4px;z-index:2}
   .tool{border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:8px}
   .tool.sel{border-color:var(--accent)}
   .tool .what{font-size:13px;margin-bottom:8px;color:var(--sub)}
-  .tool.sel .what{color:var(--accent);font-weight:600}
-  .chips{display:flex;flex-wrap:wrap;gap:6px 5px;margin-bottom:12px}
-  .chipb{width:31px;height:31px;min-height:0;padding:0;border-radius:50%;border:1px solid rgba(28,28,27,.35)}
+  .tool.sel .what{color:var(--accent);font-weight:600;display:flex;align-items:center;gap:7px}.tool.sel .what>*{white-space:nowrap;flex:none}.tool.sel .what .num{width:48px;padding-left:7px;padding-right:3px}.tool.sel .what .ghost{margin-left:auto}
+  .chips{display:grid;grid-template-columns:repeat(9,minmax(0,31px));gap:5px;margin:10px 0 12px}
+  .chipb{width:100%;aspect-ratio:1;min-height:0;padding:0;border-radius:50%;border:1px solid rgba(28,28,27,.35)}
   .chipb.on{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
   .step{display:inline-flex;border:1px solid var(--line-2);border-radius:6px;overflow:hidden;background:#fff}
   .step button{border:0;border-radius:0;padding:4px 11px}
@@ -672,9 +675,9 @@ const patName = (v) => (PATNAME[v] ? PATNAME[v][LANG === 'en' ? 1 : 0] : v);
 
 /* ============================ 糸の色 ============================ */
 const COLORS = [
+  {key:'w', jp:'白', en:'white',   hex:'#FFFFFF', edge:'#757572', hatch:''},
+  {key:'k', jp:'黒', en:'black',   hex:'#262625', edge:'', hatch:'+++'},
   {key:'n', jp:'生成り', en:'natural', hex:'#DCD2BC', edge:'', hatch:'---'},
-  {key:'w', jp:'白', en:'white',   hex:'#FBFAF7', edge:'#A29D93', hatch:''},
-  {key:'k', jp:'黒', en:'black',   hex:'#3A3A38', edge:'', hatch:'+++'},
   {key:'br',jp:'茶', en:'brown',   hex:'#8A6A46', edge:'', hatch:'xxx'},
   {key:'r', jp:'赤', en:'red',     hex:'#A8423C', edge:'', hatch:'...'},
   {key:'y', jp:'黄', en:'yellow',  hex:'#D9B25A', edge:'', hatch:'---'},
@@ -696,7 +699,7 @@ function mix(hex, to, t){
   const b=[1,3,5].map(i=>parseInt(to.substr(i,2),16));
   return '#'+a.map((v,i)=>Math.round(v*(1-t)+b[i]*t).toString(16).padStart(2,'0')).join('');
 }
-const edgeOf = (hex, key) => (CMAP[key] && CMAP[key].edge) || mix(hex, '#1C1B18', 0.38);
+const edgeOf = (hex, key) => (CMAP[key] && CMAP[key].edge) || (Math.max(...[1, 3, 5].map(i => parseInt(hex.substr(i, 2), 16))) < 80 ? mix(hex, '#FFFFFF', 0.5) : mix(hex, '#1C1B18', 0.38));
 
 /* ============================ 配列のパース ============================ */
 function tokenize(text){
@@ -1552,7 +1555,7 @@ function axonSVG(sp, style, kA, kE, X, Y, x0, yc, w){
 
 /* ============================ 画面 ============================ */
 const S = {warp: [], weft: []};
-const ADD = {warp: {key:'n', n:1}, weft: {key:'n', n:1}};   // 追加欄で選んでいる糸
+const ADD = {warp: {key:'w', n:1}, weft: {key:'w', n:1}};   // 追加欄で選んでいる糸
 const jp = k => (CMAP[k] || {jp:k}).jp;
 const hexOf = k => ($('c_'+k) ? $('c_'+k).value : (CMAP[k] || {hex:'#888'}).hex);
 
@@ -1915,15 +1918,15 @@ const FLAT = {recKind:'cloth', plait:false, sandal:false, weaveKind:'shift', wea
 const BRAID = Object.assign({}, FLAT, {recKind:'basket', plait:true, plaitAngle:45, sett:'0.02', gapWarp:'0.03', gapWeft:'0.03'});
 /* ひな型は組織を示すための一般的な見本。特定の資料の配列や寸法は入れない */
 const TEMPLATES = [
-  {id:'plain',   g:'tgCloth', t:'tplPlain',   warp:'N1*16', weft:'N1*16', ui:FLAT},
-  {id:'stripe',  g:'tgCloth', t:'tplStripe',  warp:'(BR1*4 N1*4)*2 BR1*4', weft:'N1*18', ui:FLAT},
-  {id:'check',   g:'tgCloth', t:'tplCheck',   warp:'(BR1*4 N1*4)*2 BR1*4', weft:'(BR1*4 N1*4)*2 BR1*4', ui:FLAT},
-  {id:'twill',   g:'tgCloth', t:'tplTwill',   warp:'N1*16', weft:'BR1*16', ui:Object.assign({}, FLAT, {weaveN:2, weaveM:2})},
-  {id:'herring', g:'tgCloth', t:'tplHerring', warp:'N1*24', weft:'BR1*16', ui:Object.assign({}, FLAT, {weaveN:2, weaveM:2, revWK:'broken', revW:8})},
-  {id:'basketw', g:'tgCloth', t:'tplBasketW', warp:'N1*16', weft:'N1*16', ui:Object.assign({}, FLAT, {weaveKind:'basket', weaveN:2, weaveM:2})},
-  {id:'band',    g:'tgCloth', t:'tplBand',    warp:'R1*2 W1*12 R1*2', weft:'W1*18', ui:Object.assign({}, FLAT, {recKind:'band', selvedge:'both', selvStart:'right', warpEnd:'fringe'})},
-  {id:'plait',   g:'tgPlait', t:'tplPlait',   warp:'N1*8', weft:'BR1*8', ui:BRAID},
-  {id:'mat',     g:'tgPlait', t:'tplMat',     warp:'N1*8', weft:'BR1*8', ui:Object.assign({}, BRAID, {weaveN:2, weaveM:2})},
+  {id:'plain',   g:'tgCloth', t:'tplPlain',   warp:'W1*16', weft:'W1*16', ui:FLAT},
+  {id:'stripe',  g:'tgCloth', t:'tplStripe',  warp:'(K1*4 W1*4)*2 K1*4', weft:'W1*18', ui:FLAT},
+  {id:'check',   g:'tgCloth', t:'tplCheck',   warp:'(K1*4 W1*4)*2 K1*4', weft:'(K1*4 W1*4)*2 K1*4', ui:FLAT},
+  {id:'twill',   g:'tgCloth', t:'tplTwill',   warp:'W1*16', weft:'K1*16', ui:Object.assign({}, FLAT, {weaveN:2, weaveM:2})},
+  {id:'herring', g:'tgCloth', t:'tplHerring', warp:'W1*24', weft:'K1*16', ui:Object.assign({}, FLAT, {weaveN:2, weaveM:2, revWK:'broken', revW:8})},
+  {id:'basketw', g:'tgCloth', t:'tplBasketW', warp:'W1*16', weft:'W1*16', ui:Object.assign({}, FLAT, {weaveKind:'basket', weaveN:2, weaveM:2})},
+  {id:'band',    g:'tgCloth', t:'tplBand',    warp:'K1*2 W1*12 K1*2', weft:'W1*18', ui:Object.assign({}, FLAT, {recKind:'band', selvedge:'both', selvStart:'right', warpEnd:'fringe'})},
+  {id:'plait',   g:'tgPlait', t:'tplPlait',   warp:'W1*8', weft:'K1*8', ui:BRAID},
+  {id:'mat',     g:'tgPlait', t:'tplMat',     warp:'W1*8', weft:'K1*8', ui:Object.assign({}, BRAID, {weaveN:2, weaveM:2})},
 ];
 function buildTemplates(){
   const el = $('tplSel'), cur = el.value;
@@ -3141,9 +3144,9 @@ Object.assign(TXT, {
   tplPlain: ['平織（無地）', 'Tabby, plain'], tplStripe: ['平織（経縞）', 'Tabby, warp stripes'], tplCheck: ['平織（格子）', 'Tabby, checks'],
   tplTwill: ['綾織 2/2', 'Twill 2/2'], tplHerring: ['杉綾 2/2', 'Herringbone 2/2'], tplBasketW: ['斜子織 2/2', 'Basket weave 2/2'], tplBand: ['帯（両耳と房）', 'Band with selvedges and fringe'],
   tplPlait: ['網代 1/1（45°）', 'Simple plaiting 1/1 (45°)'], tplMat: ['網代 2/2（45°）', 'Twill plaiting 2/2 (45°)'],
-  addMode: ['末尾に足す糸', 'Yarn to add at the end'], selMode: ['選んだ糸を変える：', 'Change the selected yarn: '],
+  addMode: ['末尾に足す糸', 'Yarn to add at the end'], selMode: ['選んだ糸', 'Selected'], selFrom: ['範囲の始め', 'First in the range'], selTo: ['範囲の終わり', 'Last in the range'],
   perUnit: ['1 単位', 'Per unit'], addEnd: ['末尾に足す', 'Add'], insBefore: ['前に挿入', 'Insert before'], delL: ['削除', 'Delete'],
-  repSel: ['くり返す', 'Repeat'], deselL: ['選択を解く', 'Deselect'], totalRep: ['合計の回数', 'Times in total'],
+  repSel: ['くり返す', 'Repeat'], deselL: ['解除', 'Deselect'], totalRep: ['合計の回数', 'Times in total'],
   weaveTitle: ['組織', 'Weave'], bindMore: ['浮き・ずらし・折り返しを数値で決める', 'Set floats, step and reversals'],
   weaveKindL: ['組み方', 'Construction'], wkShift: ['段ごとにずらす（平織・綾・朱子）', 'Stepped (tabby, twill, satin)'], wkBasket: ['束で平織にする（斜子）', 'Grouped tabby (basket)'],
   revWL: ['経の折り返し', 'Warp reversal'], revFL: ['緯の折り返し', 'Weft reversal'], rvNone: ['なし', 'None'], rvPoint: ['山形', 'Pointed'], rvBroken: ['破れ', 'Broken'],
@@ -3192,11 +3195,11 @@ Object.assign(TXT, {
   modeMonoL: ['白黒（パターンで描き分け）', 'Black and white (patterns)'], avgL: ['まわり 5×5 の色を平均する', 'Average a 5×5 area'],
   twistAllL: ['撚りの向きを糸にも描く', 'Draw the twist on every strand'], plaitOnL: ['網代にする', 'Plaiting'], useGridL: ['意匠図で 1 マスずつ指定する', 'Design cell by cell'],
   legendL: ['凡例', 'Legend'], impBtnL: ['CSV から図を復元する', 'Rebuild from CSV'], wifL: ['WIF に書き出す', 'Export WIF'], eyeHint: ['写真の上を押すと、その色が糸に入ります', 'Click the photo to pick a colour'],
-  warpNote: ['N=生成り W=白 K=黒 BR=茶 R=赤 Y=黄 G=緑 B=青 P=紫。数字は 1 単位の本数。*3 と ( )*4 でくり返し', 'N natural, W white, K black, BR brown, R red, Y yellow, G green, B blue, P purple. The number is threads per unit; repeat with *3 or ( )*4'],
+  warpNote: ['W=白 K=黒 N=生成り BR=茶 R=赤 Y=黄 G=緑 B=青 P=紫。数字は 1 単位の本数。*3 と ( )*4 でくり返し', 'W white, K black, N natural, BR brown, R red, Y yellow, G green, B blue, P purple. The number is threads per unit; repeat with *3 or ( )*4'],
   ckPat: ['白黒で同じパターンの糸があります', 'Some yarns share a black-and-white pattern'],
   lmColor: ['色の名前', 'Colour name'],
   tintL: ['の色を変える', 'Change '], tintBack: ['元の色に戻す', 'Reset'], colorsTitle: ['糸の描き方', 'How yarns are drawn'],
-  shiftTip: ['（Shift＋クリックで範囲を選択）', ' (Shift-click to select a range)'], wifTip: ['組織と糸の色・順番だけが入ります', 'Holds the structure and colour order only'],
+  shiftTip: ['（なぞるか、Shift＋クリックで範囲を選択）', ' (drag or Shift-click to select a range)'], wifTip: ['組織と糸の色・順番だけが入ります', 'Holds the structure and colour order only'],
   copyShort: ['コピー', 'Copy'], fxL: ['式', 'Formula'], oneLineApplyL: ['この式で組む', 'Build'], rebuilt: ['式のとおりに組みました', 'Built from the formula'],
   errChar: ['式を読めない箇所があります：', 'Cannot read the formula at'], errLong: ['くり返しが多すぎます', 'Too many repeats'], errPhoto: ['写真の色を読み取れませんでした', 'Could not read the photo'],
   ckOk: ['点検：問題なし', 'Checks passed'], ckLoose: ['綴じられていない糸があります', 'Some threads are not bound'], ckNoCount: ['スケールには打ち込み本数が必要です', 'A scale bar needs a thread count'],
@@ -3241,28 +3244,65 @@ const VDATE = '2026-12-30';
 function fillSel(id, opts){ const v = $(id).value; $(id).innerHTML = opts.map(([a, b]) => `<option value="${esc(a)}">${esc(b)}</option>`).join(''); if (v) $(id).value = v; }
 
 /* ============================ 糸の並び（色の帯） ============================ */
-const SEL = {warp: null, weft: null};
+const SEL = {warp: null, weft: null}, ANCH = {warp: 0, weft: 0};
+const pick = (kind, a, b) => { SEL[kind] = [Math.min(a, b), Math.max(a, b)]; };
+/* 並びは高さの変わらない 1 段の帯。本数が増えると糸を細くし、入りきらなくなったら横に送る */
 function renderList(kind, flashAt){
-  const box = $(kind + 'Rows'), arr = S[kind], sel = SEL[kind];
-  if (sel && sel[1] >= arr.length) SEL[kind] = null;
+  const box = $(kind + 'Rows'), arr = S[kind];
+  if (SEL[kind] && SEL[kind][1] >= arr.length) SEL[kind] = null;
   $(kind + 'Count').textContent = arr.length + t('units') + ' / ' + sumN(arr) + (LANG === 'en' ? ' threads' : ' 本');
-  const keep = box.scrollTop;
+  const keep = box.scrollLeft;
   box.innerHTML = arr.length ? '' : '<span class="empty">' + esc(t('emptyYarn')) + '</span>';
   arr.forEach(([k, n], i) => {
-    const on = SEL[kind] && i >= SEL[kind][0] && i <= SEL[kind][1], b = document.createElement('button');
-    b.type = 'button'; b.className = 'thr' + (on ? ' sel' : '') + (flashAt === i ? ' flash' : '');
-    b.setAttribute('aria-pressed', !!on); b.ariaLabel = (i + 1) + ': ' + colorName(k) + ' ' + n + t('strand'); b.title = b.ariaLabel + t('shiftTip');
-    b.innerHTML = '<span>' + `<i style="background:${hexOf(k)}"></i>`.repeat(n) + '</span><b>' + (i + 1) + '</b>';
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'thr' + (flashAt === i ? ' flash' : ''); b.style.setProperty('--n', n);
+    b.ariaLabel = (i + 1) + ': ' + colorName(k) + ' ' + n + t('strand'); b.title = b.ariaLabel + t('shiftTip');
+    b.innerHTML = '<span>' + `<i style="background:${hexOf(k)}"></i>`.repeat(n) + '</span>' + (i && (i + 1) % 5 ? '' : '<b>' + (i + 1) + '</b>');
     b.onclick = e => {
       const s = SEL[kind];
-      if (e.shiftKey && s) SEL[kind] = [Math.min(s[0], i), Math.max(s[1], i)];
-      else SEL[kind] = (s && s[0] === i && s[1] === i) ? null : [i, i];
-      renderList(kind);
+      if (e.shiftKey && s) pick(kind, ANCH[kind], i);
+      else { SEL[kind] = (s && s[0] === i && s[1] === i) ? null : [i, i]; ANCH[kind] = i; }
+      paintSel(kind); renderTools(kind);
     };
     box.append(b);
   });
-  box.scrollTop = keep;
-  renderTools(kind);
+  box.scrollLeft = keep;
+  if (flashAt !== undefined) showThr(kind, arr.length - 1);
+  paintSel(kind); renderTools(kind);
+}
+function paintSel(kind){
+  const s = SEL[kind], box = $(kind + 'Rows'); box.classList.toggle('has', !!s);
+  box.querySelectorAll('.thr').forEach((b, i) => {
+    const on = !!s && i >= s[0] && i <= s[1];
+    b.classList.toggle('sel', on); b.classList.toggle('a', on && i === s[0]); b.classList.toggle('z', on && i === s[1]);
+    b.setAttribute('aria-pressed', on); b.tabIndex = i === (s ? s[0] : 0) ? 0 : -1;
+  });
+}
+function showThr(kind, i){                                // 選んだ糸・足した糸が帯の外なら、見える所まで送る
+  const box = $(kind + 'Rows'), b = box.children[i]; if (!b) return;
+  const p = b.getBoundingClientRect(), q = box.getBoundingClientRect();
+  if (p.right > q.right - 14) box.scrollLeft += p.right - q.right + 14; else if (p.left < q.left + 14) box.scrollLeft -= q.left + 14 - p.left;
+}
+function bindStrip(kind){                                 // なぞって範囲を選ぶ。矢印キーでも動かせる
+  const box = $(kind + 'Rows'), all = () => Array.from(box.querySelectorAll('.thr')); let from = -1, drag = false;
+  const at = x => { const l = all(); let i = l.findIndex(b => x < b.getBoundingClientRect().right); return i < 0 ? l.length - 1 : i; };
+  box.addEventListener('pointerdown', e => { from = e.pointerType !== 'touch' && !e.button && !e.shiftKey && e.target.closest('.thr') ? at(e.clientX) : -1; drag = false; });
+  box.addEventListener('pointermove', e => {
+    if (from < 0 || !(e.buttons & 1)) return;
+    const q = box.getBoundingClientRect(); if (e.clientX > q.right - 8) box.scrollLeft += 10; else if (e.clientX < q.left + 8) box.scrollLeft -= 10;
+    const i = at(e.clientX); if (!drag && i === from) return;
+    if (!drag){ drag = true; box.setPointerCapture(e.pointerId); ANCH[kind] = from; }
+    pick(kind, from, i); paintSel(kind);
+  });
+  box.addEventListener('pointerup', () => { if (drag) renderTools(kind); from = -1; });
+  box.addEventListener('click', e => { if (drag){ e.stopPropagation(); drag = false; } }, true);
+  box.addEventListener('keydown', e => {
+    const l = all(), c = l.indexOf(e.target), n = {ArrowLeft: c - 1, ArrowRight: c + 1, Home: 0, End: l.length - 1}[e.key];
+    if (c < 0 || n === undefined) return;
+    e.preventDefault(); const i = Math.max(0, Math.min(l.length - 1, n));
+    if (e.shiftKey && SEL[kind]) pick(kind, ANCH[kind], i); else { ANCH[kind] = i; SEL[kind] = [i, i]; }
+    paintSel(kind); renderTools(kind); l[i].focus({preventScroll: true}); showThr(kind, i);
+  });
 }
 function renderTools(kind){
   const box = $(kind + 'Add'), arr = S[kind], s = SEL[kind], A = ADD[kind];
@@ -3271,7 +3311,12 @@ function renderTools(kind){
   const cur = s ? arr[s[0]] : [A.key, A.n];
   const wrap = document.createElement('div'); wrap.className = 'tool' + (s ? ' sel' : '');
   const what = document.createElement('div'); what.className = 'what';
-  what.textContent = s ? t('selMode') + (s[0] + 1) + (len > 1 ? '–' + (s[1] + 1) : '') : t('addMode');
+  if (s){                                               // 細い糸でも確実に選べるように、番号でも指定できる
+    const num = (v, l) => { const e = document.createElement('input'); e.type = 'number'; e.className = 'num'; e.min = 1; e.max = arr.length; e.value = v + 1; e.setAttribute('aria-label', t(l)); return e; };
+    const a = num(s[0], 'selFrom'), b = num(s[1], 'selTo'), lab = document.createElement('span'), un = btn(t('deselL'), '', () => { SEL[kind] = null; paintSel(kind); renderTools(kind); });
+    const go = () => { const v = e => Math.max(0, Math.min(arr.length - 1, Math.round(+e.value || 1) - 1)); ANCH[kind] = v(a); pick(kind, v(a), v(b)); paintSel(kind); renderTools(kind); showThr(kind, SEL[kind][0]); };
+    a.onchange = b.onchange = go; lab.textContent = t('selMode'); un.className = 'ghost'; what.append(lab, a, '–', b, un);
+  } else what.textContent = t('addMode');
   const chips = document.createElement('div'); chips.className = 'chips';
   COLORS.forEach(({key}) => {
     const b = btn('', colorName(key), () => s ? edit(() => { for (let i = s[0]; i <= s[1]; i++) arr[i][0] = key; }) : (A.key = key, renderTools(kind)));
@@ -3307,8 +3352,7 @@ function renderTools(kind){
     const again = btn(t('repSel'), t('totalRep'), () => edit(() => { const b = block(); for (let i = 1; i < times(); i++) arr.splice(s[1] + 1, 0, ...b.map(u => u.slice())); }));
     r2.append(L, R, btn(t('insBefore'), '', () => edit(() => arr.splice(s[0], 0, cur.slice()))), btn(t('delL'), '', () => edit(() => arr.splice(s[0], len), null)));
     const r3 = document.createElement('div'); r3.className = 'addrow mt';
-    const un = btn(t('deselL'), '', () => { SEL[kind] = null; renderList(kind); }); un.className = 'ghost';
-    r3.append(x, rep, again, un); wrap.append(r2, r3);
+    r3.append(x, rep, again); wrap.append(r2, r3);
   } else {
     const copy = () => arr.map(u => u.slice());
     [btn(t('reverseL'), t('reverseHint'), () => { S[kind] = copy().reverse(); sync(kind); }),
@@ -3592,6 +3636,7 @@ function boot(){
   applyLang();
   $('footSide').value = 'right'; $('strapCol').value = 'br';
   CTRLS.forEach(id => { const el = $(id); DEFAULTS[id] = isCk(el) ? el.checked : el.value; });
+  bindStrip('warp'); bindStrip('weft');
   READY = true;
   $('tplSel').value = 'stripe'; applyTemplate('stripe');
   const pane = id => {

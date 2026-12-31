@@ -58,7 +58,7 @@ Open an [issue](https://github.com/weavescribe/weavescribe.github.io/issues), or
 
 ## Use of AI
 
-The code was written by Claude (Anthropic) under the author’s direction.
+Claude (Anthropic), a generative AI, was used to write the code. The author planned the application, decided its specifications and its release, and is responsible for its content. The application itself does not use AI: figures are computed from what you enter.
 
 ## Version
 
@@ -124,7 +124,7 @@ https://weavescribe.github.io/ を開く。インストールは要らない。�
 
 ## AI の利用
 
-プログラムは、作成者の指示のもとで Claude（Anthropic）が書いた。
+プログラムの作成に、生成 AI の Claude（Anthropic）を用いた。企画、仕様の決定、公開の判断は作成者が行い、内容の責任を負う。アプリの中で AI は使わず、図は入力した内容から計算して描く。
 
 ## バージョン
 
